@@ -1,64 +1,45 @@
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import Blocks from '../components/Blocks'
+import PageNav from '../components/PageNav'
 import useDocumentTitle from '../components/useDocumentTitle'
 import useReveal from '../components/useReveal'
 import { caseStudies } from '../content/projects'
 import NotFound from './NotFound'
 import './CaseStudyPage.css'
 
-const Chevron = ({ dir }: { dir: 'left' | 'right' }) => (
-  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-    <path
-      d={dir === 'left' ? 'M10 3 5 8l5 5' : 'm6 3 5 5-5 5'}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-)
+// "Next Case Study" takes the colour of the study it leads to (as on the Figma site)
+const NEXT_COLOR: Record<string, string> = {
+  'flow-deployment': '#ffaa00',
+  'accessible-move': '#d26c6c',
+  'move-in-place': '#15792e',
+}
 
-export default function CaseStudyPage() {
-  const { slug = '' } = useParams()
+export default function CaseStudyPage({ slug: fixed }: { slug?: string }) {
+  const params = useParams()
+  const slug = fixed ?? params.slug ?? ''
   const study = caseStudies[slug]
   useDocumentTitle(study?.name ?? 'Not found')
   useReveal(slug)
 
   if (!study) return <NotFound />
   const next = caseStudies[study.next]
+  const nav = {
+    back: '/',
+    next: next ? `/${next.slug}` : undefined,
+    nextLabel: 'Next Case Study',
+    nextColor: NEXT_COLOR[study.next] ?? next?.accent ?? 'var(--next-link)',
+    nextTitle: next?.name,
+  }
 
   return (
     <div className="case">
-      <nav className="case__nav" aria-label="Case study navigation">
-        <Link to="/" className="case__back">
-          <Chevron dir="left" />
-          Go Back
-        </Link>
-        {next && (
-          <Link to={`/${next.slug}`} className="case__next" title={next.name}>
-            Next Case Study
-            <Chevron dir="right" />
-          </Link>
-        )}
-      </nav>
+      <PageNav {...nav} sticky />
       <main id="main" className="case__main container">
         <article>
           <Blocks blocks={study.blocks} />
         </article>
-        <footer className="case__footer">
-          <Link to="/" className="case__back">
-            <Chevron dir="left" />
-            All work
-          </Link>
-          {next && (
-            <Link to={`/${next.slug}`} className="case__next">
-              Next: {next.name}
-              <Chevron dir="right" />
-            </Link>
-          )}
-        </footer>
       </main>
+      <PageNav {...nav} />
     </div>
   )
 }

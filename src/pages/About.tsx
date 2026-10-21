@@ -1,61 +1,205 @@
+import type { CSSProperties, ReactNode } from 'react'
 import useDocumentTitle from '../components/useDocumentTitle'
-import './Shell.css'
+import './About.css'
 
-// Principles are drawn from the reflections in the published case studies.
-const principles = [
-  {
-    title: 'Psychological safety is a feature',
-    body: 'In enterprise infrastructure, intentional friction, smart defaults and radical transparency are what make users brave enough to click “Convert”.',
-  },
-  {
-    title: 'Accessibility is a catalyst',
-    body: 'Designing for edge cases like colour blindness and screen readers drives clarity for everyone using the product.',
-  },
-  {
-    title: 'Recommend, don’t gate',
-    body: 'A good default beats a blank canvas. Give people a confident starting point and an honest way back.',
-  },
+interface Milestone {
+  /** position along the line, 0–100 */
+  at: number
+  side: 'above' | 'below'
+  when: string
+  where: string
+  lead: ReactNode
+}
+
+const life: Milestone[] = [
+  { at: 0, side: 'below', when: '2015', where: 'Graduated', lead: <>with <b>bachelors</b> in <b>Computer Science Engineering</b></> },
+  { at: 50.5, side: 'above', when: '2015-19', where: 'Hitachi Data System.', lead: <>Worked as a <b>Backend developer</b></> },
+  { at: 100, side: 'below', when: '2021 - Present', where: 'Nutanix', lead: <>Working as a <b>UX Designer</b></> },
 ]
+
+const design: Milestone[] = [
+  { at: 0, side: 'below', when: '2019', where: 'NID, BLR', lead: <>Decided to pursue <b>Information Design</b></> },
+  { at: 36.8, side: 'above', when: '2021', where: 'Nutanix', lead: <>Joined as a <b>UX Design Intern</b></> },
+  { at: 65, side: 'below', when: '2022', where: 'Nutanix', lead: <>Joined as a <b>full time UX Designer-2</b></> },
+  { at: 88.5, side: 'above', when: '2024', where: 'Nutanix', lead: <>Promoted to <b>UX Designer-3</b></> },
+  { at: 100, side: 'below', when: 'Present', where: 'Nutanix', lead: <b>UX Designer-3</b> },
+]
+
+const worked: { team: string; items: string[] }[] = [
+  {
+    team: '@ Nutanix Flow',
+    items: ['Nutanix Flow Virtual Networking', 'Nutanix AI Infrastructure Enablement', 'Nutanix Flow Resiliency', 'Nutanix Flow Adoption'],
+  },
+  {
+    team: '@ Nutanix AOS Storage',
+    items: ['Storage Management Dashboard', 'Cluster Resiliency configuration and monitoring', 'Volume Groups and Storage Policies'],
+  },
+  {
+    team: '@ Nutanix Move',
+    items: [
+      'Nutanix Files Migration (internship project)',
+      'NSX to Nutanix FNS Security policy Migration',
+      'Move-in-Place Cluster Conversion',
+      'Nutanix Move Accessibility',
+    ],
+  },
+  { team: '@ Prism Central', items: ['Backup and Restore', 'Prism Central DR', 'SMSP Application DR', 'Scale-out'] },
+]
+
+const skills = ['UX Design', 'UX Research', 'Visual Design', 'Interaction Design', 'Strategy', 'Leadership', 'AI Literate/AI Awareness']
+
+const process = [
+  { title: 'Discovery', body: 'I start with researching the what and asking lots of whys, at product, customer, strategic and experience levels' },
+  { title: 'Success Metrics', body: 'I break down problem statements into conceivable milestones and define success metrics' },
+  { title: 'Collaborations', body: 'I collaborate with cross functional stakeholders to define journey maps, user stories, personas and get them validated' },
+  { title: 'Design Explorations', body: 'Exploring design solutions, presenting to all stakeholders, iterating, taking feedback and improving' },
+  { title: 'Dev Handoff', body: 'Collaborating closely with devs to ensure development quality both visually and experientially' },
+  { title: 'Future Enhancements', body: 'Obsessing over product usage in real world. Monitoring telemetry and discover new ideas for future roadmap' },
+]
+
+function Timeline({ items, label }: { items: Milestone[]; label: string }) {
+  return (
+    <ol className="timeline" aria-label={label}>
+      {items.map(m => (
+        <li
+          key={m.when + m.where}
+          className={`timeline__item timeline__item--${m.side}${m.at === 0 ? ' is-first' : ''}${m.at === 100 ? ' is-last' : ''}`}
+          style={{ '--at': `${m.at}%` } as CSSProperties}
+        >
+          <span className="timeline__dot" aria-hidden="true" />
+          <span className="timeline__label">
+            <span className="timeline__when">
+              <b>{m.when}</b>, {m.where}
+            </span>
+            <span className="timeline__lead">{m.lead}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+function SectionHead({ icon, children }: { icon: string; children: ReactNode }) {
+  return (
+    <h2 className="about__head">
+      <img src={icon} alt="" width={60} height={60} loading="lazy" />
+      <span>{children}</span>
+    </h2>
+  )
+}
 
 export default function About() {
   useDocumentTitle('About Me')
   return (
-    <div className="shell">
-      <p className="shell__notice">More about me coming soon</p>
+    <div className="about-page container">
+      <section className="about__hello">
+        <img src="/assets/img/7cb140b633.webp" alt="Abhilash's memoji waving hello" width={110} height={110} />
+        <h1 className="h h--1">Hi I’m Abhilash!</h1>
+        <Timeline items={life} label="Career so far" />
+        <p className="about__summary">
+          Overall I have an professional experience of ~7 years,
+          <br /> and design experience of ~5 years
+        </p>
+      </section>
 
-      <div className="about">
-        <div className="about__portrait" role="img" aria-label="Portrait placeholder">
-          <span aria-hidden="true">A</span>
-          <small>Photo coming soon</small>
+      <hr className="divider" />
+
+      <section className="about__section">
+        <SectionHead icon="/assets/img/07a79fefe1.webp">My Design journey so far...</SectionHead>
+        <Timeline items={design} label="Design journey" />
+      </section>
+
+      <hr className="divider" />
+
+      <section className="about__section">
+        <SectionHead icon="/assets/img/dfca3311e9.webp">Over at Nutanix, I have worked in...</SectionHead>
+        <div className="about__teams">
+          {worked.map(w => (
+            <div key={w.team} className="about__team">
+              <h3>{w.team}</h3>
+              <ul>
+                {w.items.map(i => (
+                  <li key={i}>{i}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
+      </section>
 
-        <div className="about__body">
-          <h2 className="h h--2">Hi, I’m Abhilash.</h2>
-          <p className="text">
-            I’m a Lead UX Designer at Nutanix, where I untangle enterprise complexity to give admins their weekends
-            back. I currently lead design for Nutanix Flow Networking, Storage, Prism Central and Move.
-          </p>
-          <p className="text">
-            I’m always happy to talk about complex systems, finite state machines, progressive disclosure, inclusive
-            design systems, or how to design for enterprise trust.
-          </p>
+      <hr className="divider" />
 
-          <h3 className="h h--4">What I believe</h3>
-          <div className="principles">
-            {principles.map(p => (
-              <div key={p.title} className="principle">
-                <h3>{p.title}</h3>
-                <p>{p.body}</p>
-              </div>
-            ))}
-          </div>
-
-          <h3 className="h h--4">Let’s talk</h3>
-          <p className="text" style={{ color: 'var(--muted)' }}>
-            Contact details coming soon.
-          </p>
+      <section className="about__section">
+        <SectionHead icon="/assets/img/3a4d3f37aa.webp">Apart from this...</SectionHead>
+        <div className="about__narrow">
+          <h3>@ Nutanix I have...</h3>
+          <ul className="about__bullets">
+            <li>
+              <b>Mentored</b> Interns and Juniors designers
+            </li>
+            <li>
+              Conducted <b>Nutanix 101 Sessions</b> for new hires
+            </li>
+            <li>
+              Created my <b>own version of Nutanix Bible</b>
+            </li>
+            <li>
+              Participated in <b>hiring</b> and <b>led design sprints</b>
+            </li>
+            <li>
+              Collaborated with other designers to make
+              <br /> animated <b>Nutanix Experience Vision Video</b>
+            </li>
+          </ul>
         </div>
-      </div>
+      </section>
+
+      <hr className="divider" />
+
+      <section className="about__section">
+        <SectionHead icon="/assets/img/3e84a20e95.webp">Skills Showcased</SectionHead>
+        <ul className="about__grid about__grid--skills">
+          {skills.map(s => (
+            <li key={s}>
+              <span className="about__dot" aria-hidden="true" />
+              {s}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <hr className="divider" />
+
+      <section className="about__section">
+        <SectionHead icon="/assets/img/f8c3609d61.webp">Career highlights along the way...</SectionHead>
+        <ul className="about__bullets about__bullets--wide">
+          <li>
+            <b>Won</b> Nutanix Hackathon <b>thrice</b> (<i>once as an intern, first intern to do so</i>)
+          </li>
+          <li>
+            Recognised for <b>technical</b> and <b>design expertise</b> to <b>lead projects</b> end to end
+          </li>
+          <li>
+            Over <b>50 plus excellence awards</b> across leadership, ownership, customer delight
+          </li>
+        </ul>
+      </section>
+
+      <hr className="divider" />
+
+      <section className="about__section">
+        <SectionHead icon="/assets/img/629a99c292.webp">Process I follow</SectionHead>
+        <ul className="about__grid about__grid--process">
+          {process.map(p => (
+            <li key={p.title}>
+              <span className="about__dot" aria-hidden="true" />
+              <b>{p.title}</b>
+              <span>{p.body}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="about__closing">...Above all, being flexible and adapting along the way</p>
+      </section>
     </div>
   )
 }

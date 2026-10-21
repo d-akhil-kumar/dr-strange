@@ -1,13 +1,20 @@
-import type { CaseStudy, CollageItem, Run } from './types'
+import type { CaseStudy, CollageItem, Run, StudioPage } from './types'
+import moveInPlaceQuick from './moveInPlaceQuick'
+import moveInPlaceFull from './moveInPlaceFull'
 import moveInPlace from './moveInPlace'
 import accessibleMove from './accessibleMove'
 import flowDeployment from './flowDeployment'
+import illustrations from './illustrations'
+import dataViz from './dataViz'
+import branding from './branding'
 
-export const caseStudies: Record<string, CaseStudy> = {
-  [moveInPlace.slug]: moveInPlace,
-  [accessibleMove.slug]: accessibleMove,
-  [flowDeployment.slug]: flowDeployment,
-}
+export const caseStudies: Record<string, CaseStudy> = Object.fromEntries(
+  [moveInPlaceQuick, moveInPlaceFull, moveInPlace, flowDeployment, accessibleMove].map(c => [c.slug, c]),
+)
+
+export const studioPages: Record<string, StudioPage> = Object.fromEntries(
+  [illustrations, dataViz, branding].map(p => [p.slug, p]),
+)
 
 /** A card on the Work grid. Collage coordinates are % of the artwork area below the title. */
 export interface ProjectCard {
@@ -47,7 +54,7 @@ const halfCard = { w: 518, h: 500, titleHeight: 90 }
 
 export const projects: ProjectCard[] = [
   {
-    slug: moveInPlace.slug,
+    slug: moveInPlaceQuick.slug,
     wide: true,
     bg: '#a0d5b1',
     pad: 30,
@@ -72,14 +79,23 @@ export const projects: ProjectCard[] = [
     ...halfCard,
     title: [
       { t: 'From ' },
-      { t: 'Powerful', c: '#7a5200' },
+      { t: 'Powerful', c: '#b27600' },
       { t: ' to ' },
-      { t: 'Practical', c: '#7a5200' },
-      { t: ': Redesigning Nutanix Flow’s Deployment Experience' },
+      { t: 'Practical', c: '#b27600' },
+      { t: ': Redesigning Nutanix Flow\u2019s deployment and management experience\n' },
+      { t: 'to unlock adoption', c: '#b27600' },
     ],
     art: place(halfCard, [
-      { src: '/assets/img/flow-card-a.webp', alt: 'Capabilities and scale, customised', box: [60, 120, 210, 440], radius: 4, shadow: `4px 4px 20px ${POP}` },
-      { src: '/assets/img/flow-card-b.webp', alt: 'Capabilities and scale, standard defaults', box: [250, 175, 220, 312], radius: 4, shadow: `-4px 4px 20px ${POP}` },
+      { src: '/assets/img/02ff7ab41a.webp', alt: 'Capabilities and scale selection', box: [20, 91, 241, 503], shadow: `4px 4px 20px ${POP}` },
+      { src: '/assets/img/8900110742.webp', alt: 'Resource consumption summary', box: [181, 157, 315, 135] },
+      {
+        src: '/assets/img/f85a057bc1.webp',
+        alt: 'Multi-cluster configuration',
+        box: [181, 322, 262, 152],
+        radius: 4,
+        shadow: `4px 4px 20px ${POP}`,
+        crop: { x: -66.03, y: -32.24, w: 231.68, h: 249.34 },
+      },
     ]),
   },
   {

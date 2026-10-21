@@ -1,11 +1,11 @@
 import type { CaseStudy } from './types'
 
-// Generated from the published Figma site, then hand-reviewed.
+// Generated from the published Figma site (cable-proud-04022221.figma.site).
 const accessibleMove: CaseStudy = {
   slug: "accessible-move",
   name: "Accessible Move",
   accent: "#f54765",
-  next: "flow-deployment",
+  next: "move-in-place",
   title: [
     { t: "Safeguarding ", b: 1 },
     { t: "High-Stakes Migrations", b: 1, c: "#f54765" },
@@ -45,35 +45,7 @@ const accessibleMove: CaseStudy = {
       type: "stack",
       gap: 30,
       blocks: [
-        {
-          type: "collage",
-          bg: "#faabab",
-          w: 1036,
-          h: 559,
-          items: [
-            { src: "/assets/img/c335368e50.webp", alt: "", x: 3.96, y: 31.84, w: 91.99, h: 106.44 },
-            {
-              src: "/assets/img/7930f05093.webp",
-              alt: "",
-              x: 63.42,
-              y: 11.45,
-              w: 11.58,
-              h: 57.25,
-              radius: 4,
-              shadow: "rgba(0, 0, 0, 0.25) 3px 4px 20px 0px",
-            },
-            {
-              src: "/assets/img/35481d956e.webp",
-              alt: "",
-              x: 81.95,
-              y: 21.47,
-              w: 14.96,
-              h: 57.25,
-              radius: 4,
-              shadow: "rgba(0, 0, 0, 0.25) 4px 4px 20px 0px",
-            },
-          ],
-        },
+        { type: "image", src: "/assets/img/200515ebb5.webp", alt: "", w: 1036, h: 559 },
         {
           type: "columns",
           gap: 143,
@@ -82,24 +54,24 @@ const accessibleMove: CaseStudy = {
               width: 232,
               blocks: [
                 { type: "heading", level: 4, runs: [{t: "Role and Timelines", b: 1}] },
-                { type: "text", runs: [{t: "Lead UX Designer, Strategy"}] },
-                { type: "text", runs: [{t: "~ 4 Months (Full A11Y Project)"}] },
+                { type: "text", runs: [{t: "Lead UX Designer, Strategy"}], weight: 500 },
+                { type: "text", runs: [{t: "~ 4 Months (Full A11Y Project)"}], weight: 500 },
               ],
             },
             {
               width: 253,
               blocks: [
                 { type: "heading", level: 4, runs: [{t: "Collaborations (Leadership)", b: 1}] },
-                { type: "text", runs: [{t: "Principal PM:", b: 1}, {t: " Snehansu Chatterjee"}] },
-                { type: "text", runs: [{t: "A11Y Inspector:", b: 1}, {t: " Rama C. Kishore"}] },
+                { type: "text", runs: [{t: "Principal PM"}], weight: 500 },
+                { type: "text", runs: [{t: "A11Y Inspector"}], weight: 500 },
               ],
             },
             {
               width: 265,
               blocks: [
                 { type: "heading", level: 4, runs: [{t: "Collaborations (Execution)", b: 1}] },
-                { type: "text", runs: [{t: "Engineering Lead: ", b: 1}, {t: "Hardik Jain"}] },
-                { type: "text", runs: [{t: "Visual Design: ", b: 1}, {t: "Tanusree Debdas"}] },
+                { type: "text", runs: [{t: "Engineering Lead"}], weight: 500 },
+                { type: "text", runs: [{t: "Visual Design"}], weight: 500 },
               ],
             },
           ],
@@ -1468,6 +1440,7 @@ const accessibleMove: CaseStudy = {
         },
       ],
     },
+    { type: "divider" },
   ],
 }
 

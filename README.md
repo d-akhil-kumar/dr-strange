@@ -13,20 +13,27 @@ npm run preview   # serve the production build
 
 | Route | Page |
 | --- | --- |
-| `/` | Work: intro, tabs and project cards |
-| `/move-in-place` | Case study: Designing for Zero-Touch Trust |
-| `/accessible-move` | Case study: Safeguarding High-Stakes Migrations |
+| `/` | Work: intro and case-study cards |
+| `/studio` | Studio: illustration, identity and information-design work |
+| `/resume` | Resume (with PDF download) |
+| `/about` | About Me: timelines, teams, skills, process |
+| `/move-in-place-quick-version` | Case study (Quick Read): Designing for Zero-Touch Trust |
+| `/move-in-place-2` | Case study (Full): Designing for Zero-Touch Trust |
+| `/move-in-place` | Earlier full version of the same case study |
 | `/flow-deployment` | Case study: From Powerful to Practical (Nutanix Flow) |
-| `/artwork`, `/resume`, `/about` | Shell pages with placeholder content |
+| `/accessible-move` | Case study: Safeguarding High-Stakes Migrations |
+| `/illustrations`, `/data-viz`, `/branding` | Studio galleries |
+| `/artwork`, `/resume-2`, `/about-me` | Redirects from the old Figma Sites URLs |
 | anything else | 404 |
 
 ## Where things live
 
 - `src/content/*.ts`: all case-study copy and media, as typed content blocks (`types.ts`).
   Edit text, swap images, or reorder sections here. No component changes needed.
-- `src/content/projects.ts`: the cards on the Work grid and the case-study registry, including the "Next Case Study" order.
-- `src/components/Blocks.tsx`: renders every block type (headings, rich text, lists, images, videos, Figma prototype embeds, icon tiles, call-outs, collages, columns).
-- `src/pages/`: route components. `Artwork`, `Resume` and `About` are placeholders to fill in.
+- `src/content/projects.ts`: the cards on the Work grid and the registry of case studies and Studio galleries.
+- `src/content/studio.ts`: the cards on the Studio page.
+- `src/components/Blocks.tsx`: renders every block type (headings, rich text, lists, images, videos, Figma prototype embeds, icon tiles, call-outs, chips, buttons, collages, columns). Case-study images open full-size when tapped.
+- `src/pages/`: route components. About and Resume content lives in `About.tsx` and `src/content/resume.ts`.
 - `public/assets/`: images (converted to WebP) and screen recordings (re-encoded H.264 MP4) taken from the Figma site.
 
 Interactive prototypes are embedded live from Figma (`embed.figma.com`), so they need the Figma file to stay shared.

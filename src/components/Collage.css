@@ -13,6 +13,14 @@
   will-change: transform;
 }
 
+.collage__item--crop {
+  overflow: hidden;
+}
+.collage__item--crop img {
+  position: absolute;
+  max-width: none;
+}
+
 /* Hovering a project card spreads the mock-ups outward */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .project-card:hover .collage__item,

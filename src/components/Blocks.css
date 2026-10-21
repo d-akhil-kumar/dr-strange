@@ -267,3 +267,153 @@ video.media {
     row-gap: 48px;
   }
 }
+
+/* ------------------------------------------------------------------
+   Additions for the 2026 content update
+   ------------------------------------------------------------------ */
+.text--md {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.media-wrap--outline .media,
+.media-wrap--outline .media-crop {
+  outline: 1px solid var(--hairline);
+  outline-offset: -1px;
+}
+.media-crop {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+.media-crop img {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+}
+.media-link {
+  display: block;
+  overflow: hidden;
+}
+.media-link img,
+.media-link .media-crop img {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.media-link:hover img {
+  transform: scale(1.03);
+}
+.block-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Call-to-action buttons */
+.button-row {
+  display: flex;
+  justify-content: center;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  min-height: 45px;
+  border: 1px solid var(--cta-ink);
+  color: var(--cta-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    gap 0.2s ease;
+}
+.cta--filled {
+  background: var(--green);
+}
+.cta--outline {
+  min-height: 27px;
+  padding: 0 24px;
+}
+.cta:hover {
+  gap: 12px;
+  background: var(--green);
+}
+.cta--filled:hover {
+  background: #8ccaa0;
+}
+
+/* Quick Read / Full Case Study switch */
+.toggle {
+  display: inline-flex;
+  align-self: center;
+  margin: 0 auto;
+}
+.toggle__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 137px;
+  height: 27px;
+  padding: 0 16px;
+  border: 1px solid var(--cta-ink);
+  color: var(--cta-ink);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+.toggle__item + .toggle__item {
+  margin-left: -1px;
+}
+.toggle__item.is-active {
+  background: var(--green);
+}
+a.toggle__item:hover {
+  background: #e4f3e9;
+}
+
+/* Pill chips */
+.chips-row {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+.chip-pill {
+  padding: 5px 20px;
+  border: 2px solid transparent;
+  border-radius: 38px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 25px;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .chips-row {
+    gap: 10px;
+  }
+  .chip-pill {
+    font-size: 14px;
+    padding: 4px 16px;
+  }
+  .toggle__item {
+    min-width: 0;
+  }
+}
+
+.callout--stacked {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.callout--stacked .callout__body {
+  width: 100%;
+}
+
+.zoomable {
+  cursor: zoom-in;
+}

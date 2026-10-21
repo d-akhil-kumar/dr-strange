@@ -1,0 +1,39 @@
+.studio-detail {
+  padding-bottom: 60px;
+}
+.studio-detail__main {
+  width: min(1196px, 100% - var(--gutter) * 2);
+  margin: 80px auto 40px;
+}
+/* galleries butt images together like the Figma mosaic */
+.studio-detail__main .blocks {
+  gap: 0;
+}
+.studio-detail__main .blocks__section:first-child {
+  margin-bottom: 30px;
+  text-align: center;
+}
+.studio-detail__main .blocks__section:first-child .text {
+  text-align: center;
+}
+.studio-detail__main .cols .media-wrap {
+  width: 100% !important;
+}
+.studio-detail__main .cols {
+  margin-inline: auto;
+  column-gap: 0 !important;
+  row-gap: 0;
+  align-items: stretch;
+}
+@media (max-width: 767px) {
+  .studio-detail__main {
+    margin-top: 40px;
+  }
+  /* mosaics keep their proportions and simply scale down */
+  .studio-detail__main .cols {
+    flex-direction: row;
+  }
+  .studio-detail__main .cols__col {
+    flex-basis: 0;
+  }
+}

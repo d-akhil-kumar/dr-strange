@@ -32,6 +32,20 @@ export default function Collage({ items, w, h, bg, className = '' }: Props) {
           '--dx': `${Math.sign(cx) * Math.min(Math.abs(cx) / 4, 10)}px`,
           '--dy': `${Math.sign(cy) * Math.min(Math.abs(cy) / 4, 10)}px`,
         } as CSSProperties
+        if (it.crop) {
+          return (
+            <div key={i} className="collage__item collage__item--crop" style={style}>
+              <img
+                src={it.src}
+                alt={it.alt ?? ''}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                style={{ left: `${it.crop.x}%`, top: `${it.crop.y}%`, width: `${it.crop.w}%`, height: `${it.crop.h}%` }}
+              />
+            </div>
+          )
+        }
         return (
           <img
             key={i}

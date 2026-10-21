@@ -3,6 +3,7 @@ import type { Block, ListBlock } from '../content/types'
 import RichText from './RichText'
 import Collage from './Collage'
 import LazyVideo from './LazyVideo'
+import SmartLink from './SmartLink'
 import './Blocks.css'
 
 const DESIGN_WIDTH = 1036
@@ -44,6 +45,7 @@ export function BlockView({ block }: { block: Block }) {
           className={`text${block.size ? ` text--${block.size}` : ''}`}
           style={{
             textAlign: block.align,
+            fontWeight: block.weight,
             marginBottom: block.gap ? `calc(var(--line) * ${block.gap})` : undefined,
           }}
         >
@@ -54,19 +56,87 @@ export function BlockView({ block }: { block: Block }) {
       return <div className="spacer" aria-hidden="true" />
     case 'list':
       return <List block={block} />
-    case 'image':
-      return (
-        <figure className="media-wrap" style={mediaStyle(block.w)}>
+    case 'image': {
+      const img = block.crop ? (
+        <div className="media-crop" style={{ aspectRatio: `${block.w} / ${block.h}` }}>
           <img
-            className="media"
             src={block.src}
             alt={block.alt ?? ''}
-            width={block.w}
-            height={block.h}
             loading="lazy"
             decoding="async"
+            style={{
+              left: `${block.crop.x}%`,
+              top: `${block.crop.y}%`,
+              width: `${block.crop.w}%`,
+              height: `${block.crop.h}%`,
+            }}
           />
+        </div>
+      ) : (
+        <img
+          className={`media${block.href ? '' : ' zoomable'}`}
+          src={block.src}
+          alt={block.alt ?? ''}
+          width={block.w}
+          height={block.h}
+          loading="lazy"
+          decoding="async"
+        />
+      )
+      return (
+        <figure className={`media-wrap${block.outline ? ' media-wrap--outline' : ''}`} style={mediaStyle(block.w)}>
+          {block.href ? (
+            <SmartLink href={block.href} className="media-link" label={block.alt || 'Open project'}>
+              {img}
+            </SmartLink>
+          ) : (
+            img
+          )}
         </figure>
+      )
+    }
+    case 'button':
+      return (
+        <div className="button-row">
+          <SmartLink href={block.href} className={`cta cta--${block.variant}`}>
+            {block.label}
+            <span aria-hidden="true">{block.href.startsWith('/') ? '→' : '↗'}</span>
+          </SmartLink>
+        </div>
+      )
+    case 'toggle':
+      return (
+        <nav className="toggle" aria-label="Case study version">
+          {block.items.map(it =>
+            it.active ? (
+              <span key={it.label} className="toggle__item is-active" aria-current="page">
+                {it.label}
+              </span>
+            ) : (
+              <SmartLink key={it.label} href={it.href ?? '#'} className="toggle__item">
+                {it.label}
+              </SmartLink>
+            ),
+          )}
+        </nav>
+      )
+    case 'chips':
+      return (
+        <ul className="chips-row">
+          {block.items.map((c, i) => (
+            <li key={i} className="chip-pill" style={{ background: c.bg, borderColor: c.color }}>
+              <RichText runs={c.runs} />
+            </li>
+          ))}
+        </ul>
+      )
+    case 'link':
+      return (
+        <SmartLink href={block.href ?? '#'} className="block-link">
+          {block.blocks.map((b, i) => (
+            <BlockView key={i} block={b} />
+          ))}
+        </SmartLink>
       )
     case 'video':
       return (
@@ -106,7 +176,16 @@ export function BlockView({ block }: { block: Block }) {
       )
     case 'callout':
       return (
-        <aside className="callout" style={block.iconGap ? ({ '--icon-gap': `${block.iconGap}px` } as CSSProperties) : undefined}>
+        <aside
+          className={`callout${block.stacked ? ' callout--stacked' : ''}`}
+          style={
+            {
+              '--icon-gap': block.iconGap ? `${block.iconGap}px` : undefined,
+              background: block.bg,
+              borderColor: block.border,
+            } as CSSProperties
+          }
+        >
           {block.icon && (
             <img
               className="callout__icon"
@@ -135,6 +214,8 @@ export function BlockView({ block }: { block: Block }) {
             {
               '--cols': block.cols.length,
               columnGap: `min(${block.gap}px, ${gapPct.toFixed(2)}%)`,
+              // a row never grows beyond its design width (keeps mosaics flush and centred)
+              maxWidth: total + block.gap * (block.cols.length - 1),
             } as CSSProperties
           }
         >

@@ -1,11 +1,11 @@
 import type { CaseStudy } from './types'
 
-// Generated from the published Figma site, then hand-reviewed.
+// Generated from the published Figma site (cable-proud-04022221.figma.site).
 const flowDeployment: CaseStudy = {
   slug: "flow-deployment",
   name: "Flow Deployment",
   accent: "#ffaa00",
-  next: "move-in-place",
+  next: "accessible-move",
   title: [
     { t: "From ", b: 1 },
     { t: "Powerful", b: 1, c: "#ffaa00" },
@@ -49,35 +49,7 @@ const flowDeployment: CaseStudy = {
       type: "stack",
       gap: 30,
       blocks: [
-        {
-          type: "collage",
-          bg: "#ffde85",
-          w: 1036,
-          h: 559,
-          items: [
-            { src: "/assets/img/c335368e50.webp", alt: "", x: 3.96, y: 31.84, w: 91.99, h: 106.44 },
-            {
-              src: "/assets/img/7930f05093.webp",
-              alt: "",
-              x: 63.42,
-              y: 11.45,
-              w: 11.58,
-              h: 57.25,
-              radius: 4,
-              shadow: "rgba(0, 0, 0, 0.25) 3px 4px 20px 0px",
-            },
-            {
-              src: "/assets/img/35481d956e.webp",
-              alt: "",
-              x: 81.95,
-              y: 21.47,
-              w: 14.96,
-              h: 57.25,
-              radius: 4,
-              shadow: "rgba(0, 0, 0, 0.25) 4px 4px 20px 0px",
-            },
-          ],
-        },
+        { type: "image", src: "/assets/img/7f996f8eca.webp", alt: "", w: 1036, h: 559 },
         {
           type: "columns",
           gap: 143,
@@ -86,26 +58,23 @@ const flowDeployment: CaseStudy = {
               width: 232,
               blocks: [
                 { type: "heading", level: 4, runs: [{t: "Role and Timelines", b: 1}] },
-                { type: "text", runs: [{t: "Lead UX Designer, Strategy"}] },
-                { type: "text", runs: [{t: "~ 5 Months"}] },
+                { type: "text", runs: [{t: "Lead UX Designer, Strategy"}], weight: 500 },
+                { type: "text", runs: [{t: "~ 5 Months"}], weight: 500 },
               ],
             },
             {
               width: 253,
               blocks: [
                 { type: "heading", level: 4, runs: [{t: "Collaborations (Leadership)", b: 1}] },
-                { type: "text", runs: [{t: "Principal PM:", b: 1}, {t: " Vimal Dharmavurapu"}] },
+                { type: "text", runs: [{t: "Principal PM"}], weight: 500 },
               ],
             },
             {
               width: 265,
               blocks: [
                 { type: "heading", level: 4, runs: [{t: "Collaborations (Execution)", b: 1}] },
-                {
-                  type: "text",
-                  runs: [{t: "Engineering Lead: ", b: 1}, {t: "Avignan Chatterjee, Mary Manohar"}],
-                },
-                { type: "text", runs: [{t: "Visual Design: ", b: 1}, {t: "Shreyas Bendre"}] },
+                { type: "text", runs: [{t: "Engineering Lead"}], weight: 500 },
+                { type: "text", runs: [{t: "Visual Design"}], weight: 500 },
               ],
             },
           ],
@@ -209,7 +178,7 @@ const flowDeployment: CaseStudy = {
               gap: 30,
               cols: [
                 {
-                  width: 325,
+                  width: 237,
                   blocks: [
                     { type: "tile", src: "/assets/img/7621d19dfd.webp", size: 168, icon: 128 },
                     {
@@ -221,7 +190,7 @@ const flowDeployment: CaseStudy = {
                   ],
                 },
                 {
-                  width: 325,
+                  width: 237,
                   blocks: [
                     { type: "tile", src: "/assets/img/d3441e5cc5.webp", size: 168, icon: 128 },
                     {
@@ -240,6 +209,18 @@ const flowDeployment: CaseStudy = {
                       type: "heading",
                       level: 5,
                       runs: [{t: "24% Deployments are Multi-Cluster Ones", b: 1}],
+                      align: "center",
+                    },
+                  ],
+                },
+                {
+                  width: 237,
+                  blocks: [
+                    { type: "tile", src: "/assets/img/35e45ef3c1.webp", size: 168, icon: 128 },
+                    {
+                      type: "heading",
+                      level: 5,
+                      runs: [{t: "-38% reduction in sizing related support tickets", b: 1}],
                       align: "center",
                     },
                   ],
@@ -264,7 +245,7 @@ const flowDeployment: CaseStudy = {
             {
               width: 325,
               blocks: [
-                { type: "tile", src: "/assets/img/7621d19dfd.webp", size: 168, icon: 128 },
+                { type: "tile", src: "/assets/img/6267f04672.svg", size: 168, icon: 128 },
                 { type: "heading", level: 5, runs: [{t: "Figma", b: 1}], align: "center" },
                 {
                   type: "stack",
@@ -286,7 +267,7 @@ const flowDeployment: CaseStudy = {
             {
               width: 325,
               blocks: [
-                { type: "tile", src: "/assets/img/d3441e5cc5.webp", size: 168, icon: 128 },
+                { type: "tile", src: "/assets/img/6267f04672.svg", size: 168, icon: 128 },
                 { type: "heading", level: 5, runs: [{t: "Figjam", b: 1}], align: "center" },
                 {
                   type: "text",
@@ -299,9 +280,16 @@ const flowDeployment: CaseStudy = {
               ],
             },
             {
-              width: 168,
+              width: 163,
               blocks: [
-                { type: "tile", src: "/assets/img/3e9d1aa7f4.webp", size: 168, icon: 128 },
+                {
+                  type: "stack",
+                  gap: 0,
+                  blocks: [
+                    { type: "image", src: "/assets/img/823262a05e.svg", alt: "", w: 64, h: 64 },
+                    { type: "image", src: "/assets/img/baa79f95ab.svg", alt: "", w: 43, h: 28 },
+                  ],
+                },
                 { type: "heading", level: 5, runs: [{t: "Cursor + Claude Opus", b: 1}], align: "center" },
                 {
                   type: "text",
@@ -431,7 +419,7 @@ const flowDeployment: CaseStudy = {
               ],
             },
             {
-              width: 163,
+              width: 325,
               blocks: [
                 { type: "heading", level: 5, runs: [{t: "Competitive Teardown", b: 1}], align: "center" },
                 {
@@ -798,6 +786,7 @@ const flowDeployment: CaseStudy = {
             {
               type: "text",
               runs: [{t: "Every question maps to Sam’s one of the jobs-to-be-done in above section", i: 1}],
+              weight: 500,
             },
           ],
         },
@@ -845,7 +834,7 @@ const flowDeployment: CaseStudy = {
                     {
                       type: "callout",
                       blocks: [
-                        { type: "text", runs: [{t: "Bet 1:"}], size: "xs" },
+                        { type: "text", runs: [{t: "Bet 1:"}], size: "xs", weight: 500 },
                         { type: "text", runs: [{t: "Customizable capabilities & scale", b: 1, i: 1}] },
                         { type: "text", runs: [{t: "Sam’s jobs 1 & 2", i: 1}], size: "xs" },
                       ],
@@ -861,7 +850,7 @@ const flowDeployment: CaseStudy = {
                     {
                       type: "callout",
                       blocks: [
-                        { type: "text", runs: [{t: "Bet 2:"}], size: "xs" },
+                        { type: "text", runs: [{t: "Bet 2:"}], size: "xs", weight: 500 },
                         { type: "text", runs: [{t: "Multi-cluster deployment for resiliency", b: 1, i: 1}] },
                         { type: "text", runs: [{t: "Sam’s jobs 3", i: 1}], size: "xs" },
                       ],
@@ -876,7 +865,7 @@ const flowDeployment: CaseStudy = {
             {
               type: "callout",
               blocks: [
-                { type: "text", runs: [{t: "Bet 3:"}], size: "xs" },
+                { type: "text", runs: [{t: "Bet 3:"}], size: "xs", weight: 500 },
                 {
                   type: "text",
                   runs: [
@@ -1299,7 +1288,7 @@ const flowDeployment: CaseStudy = {
                 {
                   type: "list",
                   ordered: true,
-                  start: 3,
+                  start: 2,
                   items: [
                     {
                       runs: [
@@ -1314,11 +1303,900 @@ const flowDeployment: CaseStudy = {
                 { type: "image", src: "/assets/img/a9a2dd1978.webp", alt: "", w: 1010, h: 1113 },
               ],
             },
-            { type: "divider" },
           ],
         },
       ],
     },
+    { type: "divider" },
+    {
+      type: "stack",
+      gap: 30,
+      blocks: [
+        { type: "heading", level: 2, runs: [{t: "The Design, Part 4", b: 1}] },
+        {
+          type: "stack",
+          gap: 60,
+          blocks: [
+            {
+              type: "heading",
+              level: 3,
+              runs: [{t: "From Static Snapshot to Dynamic Resource Visibility", b: 1}],
+            },
+            {
+              type: "stack",
+              gap: 20,
+              blocks: [
+                {
+                  type: "stack",
+                  gap: 0,
+                  blocks: [
+                    { type: "text", runs: [{t: "Where this direction came from:", b: 1}] },
+                    {
+                      type: "list",
+                      ordered: true,
+                      items: [
+                        {
+                          runs: [],
+                          children: [
+                            {
+                              type: "list",
+                              ordered: true,
+                              items: [
+                                {
+                                  runs: [
+                                    {
+                                      t: "Resources Allocated tells you whether Flow will fit when you deploy it, not whether the sizing is still right six months later. Sam needs that answer for finance (job 2).",
+                                    },
+                                  ],
+                                  gap: 1,
+                                },
+                                {
+                                  runs: [
+                                    {
+                                      t: "Competitive research : Calico Enterprise's live post-deploy resource/traffic view.",
+                                    },
+                                  ],
+                                },
+                              ],
+                            },
+                          ],
+                        },
+                      ],
+                    },
+                  ],
+                },
+                { type: "image", src: "/assets/img/24cb278214.webp", alt: "", w: 1010, h: 513, outline: 1 },
+              ],
+            },
+            {
+              type: "stack",
+              gap: 20,
+              blocks: [
+                {
+                  type: "callout",
+                  blocks: [
+                    {
+                      type: "text",
+                      runs: [
+                        { t: "The direction: ", b: 1, i: 1 },
+                        {
+                          t: "ongoing resource consumption monitoring, actual vCPU / memory / storage usage over time, per capability, living in the same “Resources Allocated” spot, at a glance, not a full telemetry dashboard.",
+                          i: 1,
+                        },
+                      ],
+                    },
+                  ],
+                  icon: { src: "/assets/img/cfb3e51a98.webp", size: 62 },
+                },
+                { type: "image", src: "/assets/img/fc1d7c605d.webp", alt: "", w: 1036, h: 1098 },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    { type: "divider" },
+    {
+      type: "stack",
+      gap: 30,
+      blocks: [
+        { type: "heading", level: 2, runs: [{t: "Closing the Loop", b: 1}] },
+        {
+          type: "stack",
+          gap: 30,
+          blocks: [
+            { type: "heading", level: 3, runs: [{t: "Validating With Real Users: Usability Study", b: 1}] },
+            {
+              type: "text",
+              runs: [
+                {
+                  t: "We ran a moderated, task-based usability study on the prototype. The screener leaned toward Sam's profile (generalist admins, not network engineers): if the design worked for them, specialists would have an easier time. Findings reshaped the shipped design directly:",
+                },
+              ],
+            },
+            {
+              type: "columns",
+              gap: 20,
+              cols: [
+                {
+                  width: 491,
+                  blocks: [
+                    {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "FINDING", b: 1, c: "#ad2547"}] },
+                        {
+                          type: "text",
+                          runs: [
+                            {
+                              t: "Participants didn't understand why Next was disabled before they recalculated resources.",
+                            },
+                          ],
+                        },
+                        {
+                          type: "image",
+                          src: "/assets/img/750b1ac417.webp",
+                          alt: "",
+                          w: 449,
+                          h: 153,
+                          outline: 1,
+                        },
+                      ],
+                      bg: "#ffe9e9",
+                      border: "#ad2547",
+                    },
+                  ],
+                },
+                {
+                  width: 491,
+                  blocks: [
+                    {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "CHANGE", b: 1, c: "#0e4e25"}] },
+                        {
+                          type: "text",
+                          runs: [
+                            {
+                              t: "Recalculation became a nudge, not a gate. The cost is shown again before commitment.",
+                            },
+                          ],
+                        },
+                        {
+                          type: "image",
+                          src: "/assets/img/2e17156ebe.webp",
+                          alt: "",
+                          w: 449,
+                          h: 153,
+                          outline: 1,
+                        },
+                      ],
+                      bg: "#e0ffea",
+                      border: "#0e4e25",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              type: "columns",
+              gap: 20,
+              cols: [
+                {
+                  width: 491,
+                  blocks: [
+                    {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "FINDING", b: 1, c: "#ad2547"}] },
+                        {
+                          type: "text",
+                          runs: [
+                            {
+                              t: "The truncated \"…and more\" on capability summaries read as decoration, hiding the real limits.",
+                            },
+                          ],
+                        },
+                        {
+                          type: "image",
+                          src: "/assets/img/8fd33c5478.webp",
+                          alt: "",
+                          w: 449,
+                          h: 139,
+                          outline: 1,
+                        },
+                      ],
+                      bg: "#ffe9e9",
+                      border: "#ad2547",
+                    },
+                  ],
+                },
+                {
+                  width: 491,
+                  blocks: [
+                    {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "CHANGE", b: 1, c: "#0e4e25"}] },
+                        {
+                          type: "text",
+                          runs: [
+                            {
+                              t: "Underlined, hover-able affordance with a tooltip listing the actual numbers.",
+                            },
+                          ],
+                        },
+                        {
+                          type: "image",
+                          src: "/assets/img/ee2466f5c3.webp",
+                          alt: "",
+                          w: 449,
+                          h: 139,
+                          outline: 1,
+                        },
+                      ],
+                      bg: "#e0ffea",
+                      border: "#0e4e25",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              type: "columns",
+              gap: 20,
+              cols: [
+                {
+                  width: 512,
+                  blocks: [
+                    {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "FINDING", b: 1, c: "#ad2547"}] },
+                        {
+                          type: "text",
+                          runs: [
+                            {
+                              t: "Network-prerequisite confusion came almost entirely from single-cluster participants reading multi-cluster rules.",
+                            },
+                          ],
+                        },
+                        {
+                          type: "image",
+                          src: "/assets/img/fe3b983f66.webp",
+                          alt: "",
+                          w: 470,
+                          h: 146,
+                          outline: 1,
+                        },
+                      ],
+                      bg: "#ffe9e9",
+                      border: "#ad2547",
+                    },
+                  ],
+                },
+                {
+                  width: 470,
+                  blocks: [
+                    {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "CHANGE", b: 1, c: "#0e4e25"}] },
+                        {
+                          type: "text",
+                          runs: [
+                            { t: "Network guidance split by topology \n" },
+                            { t: "(See The Design: Part 2).", i: 1 },
+                          ],
+                        },
+                        {
+                          type: "image",
+                          src: "/assets/img/da14626738.webp",
+                          alt: "",
+                          w: 428,
+                          h: 112,
+                          outline: 1,
+                        },
+                      ],
+                      bg: "#e0ffea",
+                      border: "#0e4e25",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              type: "columns",
+              gap: 20,
+              cols: [
+                {
+                  width: 491,
+                  blocks: [
+                    {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "FINDING", b: 1, c: "#ad2547"}] },
+                        {
+                          type: "text",
+                          runs: [
+                            {
+                              t: "Trust dipped at the final confirmation when it didn't say what becomes fixed.",
+                            },
+                          ],
+                        },
+                        {
+                          type: "image",
+                          src: "/assets/img/f0f0201d0f.webp",
+                          alt: "",
+                          w: 449,
+                          h: 184,
+                          outline: 1,
+                        },
+                      ],
+                      bg: "#ffe9e9",
+                      border: "#ad2547",
+                    },
+                  ],
+                },
+                {
+                  width: 491,
+                  blocks: [
+                    {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "CHANGE", b: 1, c: "#0e4e25"}] },
+                        {
+                          type: "text",
+                          runs: [{t: "The confirmation lists exactly what can't change, worded per topology."}],
+                        },
+                        {
+                          type: "image",
+                          src: "/assets/img/4f09665472.webp",
+                          alt: "",
+                          w: 449,
+                          h: 328,
+                          outline: 1,
+                        },
+                      ],
+                      bg: "#e0ffea",
+                      border: "#0e4e25",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              type: "columns",
+              gap: 20,
+              cols: [
+                {
+                  width: 512,
+                  blocks: [
+                    {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "FINDING", b: 1, c: "#ad2547"}] },
+                        {
+                          type: "text",
+                          runs: [
+                            {
+                              t: "No screen said whether the numbers were per cluster or the total across all three. Customers planning a three-cluster deployment couldn’t tell whether they needed 15 vCPU in all, or 15 on each cluster.",
+                            },
+                          ],
+                        },
+                        {
+                          type: "image",
+                          src: "/assets/img/13eb78b68c.webp",
+                          alt: "",
+                          w: 470,
+                          h: 209,
+                          outline: 1,
+                        },
+                      ],
+                      bg: "#ffe9e9",
+                      border: "#ad2547",
+                    },
+                  ],
+                },
+                {
+                  width: 470,
+                  blocks: [
+                    {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "CHANGE", b: 1, c: "#0e4e25"}] },
+                        {
+                          type: "text",
+                          runs: [
+                            {
+                              t: "Every resource readout header now says “per cluster”: on day 0 (Capabilities, Cluster Configuration), in the day-2 modal, and under Resources Allocated, which also names the clusters that each carry it.",
+                            },
+                          ],
+                        },
+                        {
+                          type: "image",
+                          src: "/assets/img/61a86b51ec.webp",
+                          alt: "",
+                          w: 428,
+                          h: 190,
+                          outline: 1,
+                        },
+                      ],
+                      bg: "#e0ffea",
+                      border: "#0e4e25",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              type: "columns",
+              gap: 20,
+              cols: [
+                {
+                  width: 512,
+                  blocks: [
+                    {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "FINDING", b: 1, c: "#ad2547"}] },
+                        {
+                          type: "text",
+                          runs: [
+                            {
+                              t: "When adding a capability or scaling up, the modal only showed the new overall total. Customers had to remember what was already allocated and subtract it themselves to know whether their cluster had room.",
+                            },
+                          ],
+                        },
+                        {
+                          type: "image",
+                          src: "/assets/img/61a86b51ec.webp",
+                          alt: "",
+                          w: 470,
+                          h: 209,
+                          outline: 1,
+                        },
+                      ],
+                      bg: "#ffe9e9",
+                      border: "#ad2547",
+                    },
+                  ],
+                },
+                {
+                  width: 470,
+                  blocks: [
+                    {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "CHANGE", b: 1, c: "#0e4e25"}] },
+                        {
+                          type: "text",
+                          runs: [
+                            {
+                              t: "The new modal highlights the delta in numbers along with the new set of numbers.",
+                            },
+                          ],
+                        },
+                        {
+                          type: "image",
+                          src: "/assets/img/487e670d95.webp",
+                          alt: "",
+                          w: 428,
+                          h: 183,
+                          outline: 1,
+                        },
+                      ],
+                      bg: "#e0ffea",
+                      border: "#0e4e25",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        { type: "divider" },
+        {
+          type: "stack",
+          gap: 30,
+          blocks: [
+            {
+              type: "heading",
+              level: 3,
+              runs: [
+                {
+                  t: "Prototyping at the speed of research: Cursor, Claude Opus and a design-system skill",
+                  b: 1,
+                },
+              ],
+            },
+            {
+              type: "text",
+              runs: [
+                {
+                  t: "The study needed something better than a Figma click-through: real wizard steps, real validation, the policy model actually appearing only once Flow Network Security was selected. Building that by hand would have cost more calendar time than the research plan had.",
+                },
+              ],
+            },
+            {
+              type: "callout",
+              blocks: [
+                {
+                  type: "text",
+                  runs: [
+                    { t: "The direction: ", b: 1, i: 1 },
+                    { t: "I built the prototype in ", i: 1 },
+                    { t: "Cursor with Claude Opus", b: 1, i: 1 },
+                    { t: ", guided by a project ", i: 1 },
+                    { t: "skill", b: 1, i: 1 },
+                    { t: ", a markdown instructions file that taught the agent the real ", i: 1 },
+                    { t: "@nutanix-ui/prism-reactjs library", b: 1, i: 1 },
+                    {
+                      t: ": component names, props, tokens, icons and layout conventions. Every generated screen spoke the same visual language as Prism Central.",
+                      i: 1,
+                    },
+                  ],
+                },
+              ],
+              icon: { src: "/assets/img/cfb3e51a98.webp", size: 62 },
+            },
+            {
+              type: "list",
+              ordered: false,
+              items: [
+                {
+                  runs: [
+                    { t: "Feedback was about interaction, not visuals", b: 1 },
+                    { t: ". Participants weren't mentally correcting for a generic mockup." },
+                  ],
+                  gap: 1,
+                },
+                {
+                  runs: [
+                    { t: "Same-day fixes.", b: 1 },
+                    {
+                      t: " A finding from one session could become a rebuilt, retestable, on-brand screen before the next one (illustrative turnaround).",
+                    },
+                  ],
+                  gap: 1,
+                },
+                {
+                  runs: [
+                    { t: "One grounding, every screen. ", b: 1 },
+                    {
+                      t: "Multi-cluster networking, day 2, and the backup and restore explorations all started from the same skill file.",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    { type: "divider" },
+    {
+      type: "stack",
+      gap: 30,
+      blocks: [
+        { type: "heading", level: 2, runs: [{t: "Backup & restore: The Deferred Bet", b: 1}] },
+        {
+          type: "stack",
+          gap: 30,
+          blocks: [
+            { type: "heading", level: 3, runs: [{t: "Next release · In exploration", b: 1}] },
+            {
+              type: "text",
+              runs: [
+                {
+                  t: "We deferred controller backup and restore on purpose, and the field later re-confirmed it as a top-three competitive blocker. The exploration for the next release uses the same prototype and the same principles: recommend sensible defaults, only ask for needs, and make recovery feel like a plan rather than a panic.",
+                },
+              ],
+            },
+            {
+              type: "embed",
+              src: "https://embed.figma.com/proto/YxPzWBKZlLUnvtwA01VDRx/move-in-place-case-study?node-id=1091-33408&scaling=min-zoom&content-scaling=fixed&page-id=556%3A8946&starting-point-node-id=1091%3A33408&embed-host=share",
+              title: "Interactive Figma prototype",
+              w: 1010,
+              h: 1070,
+            },
+          ],
+        },
+        { type: "divider" },
+      ],
+    },
+    { type: "divider" },
+    {
+      type: "stack",
+      gap: 30,
+      blocks: [
+        { type: "heading", level: 2, runs: [{t: "Trade-offs, the field, and what's next", b: 1}] },
+        {
+          type: "stack",
+          gap: 30,
+          blocks: [
+            { type: "heading", level: 3, runs: [{t: "Trade-offs at a Glance", b: 1}] },
+            {
+              type: "text",
+              runs: [
+                {
+                  t: "We deferred controller backup and restore on purpose, and the field later re-confirmed it as a top-three competitive blocker. The exploration for the next release uses the same prototype and the same principles: recommend sensible defaults, only ask for needs, and make recovery feel like a plan rather than a panic.",
+                },
+              ],
+            },
+            { type: "image", src: "/assets/img/a811f3170d.webp", alt: "", w: 1036, h: 404 },
+          ],
+        },
+        { type: "divider" },
+        {
+          type: "stack",
+          gap: 30,
+          blocks: [
+            { type: "heading", level: 3, runs: [{t: "Voice of the Field", b: 1}] },
+            {
+              type: "callout",
+              blocks: [
+                {
+                  type: "text",
+                  runs: [
+                    {
+                      t: "\"Standard vs. Custom\" undersells the platform in a sales motion. Prospects respond to something they can name and quote in a deal.",
+                      b: 1,
+                      i: 1,
+                    },
+                  ],
+                },
+                { type: "text", runs: [{t: "\"we need the Large plan\"", i: 1}] },
+              ],
+              icon: { src: "/assets/img/eead08f97f.webp", size: 62 },
+            },
+            {
+              type: "stack",
+              gap: 0,
+              blocks: [
+                {
+                  type: "text",
+                  runs: [
+                    {
+                      t: "Recommendation: A/B test named tiers as a presentation layer over the same underlying model. Not a redesign.",
+                      b: 1,
+                    },
+                  ],
+                },
+                { type: "text", runs: [{t: "The field also asked for:"}] },
+                {
+                  type: "list",
+                  ordered: false,
+                  items: [
+                    { runs: [{t: "A pre-sales sizing estimate"}] },
+                    { runs: [{t: "A low-stakes demo mode."}] },
+                    { runs: [{t: "Re-confirmed backup and restore as a top-three blocker."}] },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        { type: "divider" },
+        {
+          type: "stack",
+          gap: 30,
+          blocks: [
+            { type: "heading", level: 3, runs: [{t: "What’s Next", b: 1}] },
+            {
+              type: "list",
+              ordered: false,
+              items: [
+                {
+                  runs: [{t: "Support deselecting capabilities & lowering scale, with usage-aware guardrails."}],
+                  gap: 1,
+                },
+                {
+                  runs: [
+                    {
+                      t: "Ship the dynamic resource consumption monitoring designed earlier, replacing the static snapshot.",
+                    },
+                  ],
+                  gap: 1,
+                },
+                {
+                  runs: [
+                    {
+                      t: "A/B test named packaging (Small / Large / XL) as a presentation layer, per field feedback.",
+                    },
+                  ],
+                  gap: 1,
+                },
+                {
+                  runs: [
+                    {
+                      t: "Backup & restore of the Flow Network Controller. The big enterprise-readiness bet, UX already in motion.",
+                    },
+                  ],
+                  gap: 1,
+                },
+                { runs: [{t: "A guided sizing calculator for pre-sales."}] },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    { type: "divider" },
+    {
+      type: "stack",
+      gap: 30,
+      blocks: [
+        { type: "heading", level: 2, runs: [{t: "Business Impact", b: 1}] },
+        {
+          type: "columns",
+          gap: 30,
+          cols: [
+            {
+              width: 237,
+              blocks: [
+                { type: "tile", src: "/assets/img/7621d19dfd.webp", size: 168, icon: 128 },
+                {
+                  type: "heading",
+                  level: 5,
+                  runs: [{t: "~3.1X Rise in New Nutanix Flow Deployments/Month", b: 1}],
+                  align: "center",
+                },
+              ],
+            },
+            {
+              width: 237,
+              blocks: [
+                { type: "tile", src: "/assets/img/d3441e5cc5.webp", size: 168, icon: 128 },
+                {
+                  type: "heading",
+                  level: 5,
+                  runs: [{t: "78% Uptick in Deployment Wizard Completion Rate", b: 1}],
+                  align: "center",
+                },
+              ],
+            },
+            {
+              width: 168,
+              blocks: [
+                { type: "tile", src: "/assets/img/656a615518.webp", size: 168, icon: 128 },
+                {
+                  type: "heading",
+                  level: 5,
+                  runs: [{t: "24% Deployments are Multi-Cluster Ones", b: 1}],
+                  align: "center",
+                },
+              ],
+            },
+            {
+              width: 237,
+              blocks: [
+                { type: "tile", src: "/assets/img/35e45ef3c1.webp", size: 168, icon: 128 },
+                {
+                  type: "heading",
+                  level: 5,
+                  runs: [{t: "-38% reduction in sizing related support tickets", b: 1}],
+                  align: "center",
+                },
+              ],
+            },
+          ],
+          variant: "cards",
+        },
+      ],
+    },
+    { type: "divider" },
+    {
+      type: "stack",
+      gap: 30,
+      blocks: [
+        { type: "heading", level: 2, runs: [{t: "Reflection", b: 1}] },
+        {
+          type: "stack",
+          gap: 30,
+          blocks: [
+            { type: "heading", level: 3, runs: [{t: "What this taught me", b: 1}] },
+            {
+              type: "callout",
+              blocks: [
+                {
+                  type: "text",
+                  runs: [
+                    {
+                      t: "Adoption problems are rarely solved by making the thing easier to use. They're solved by making the thing safer ",
+                      b: 1,
+                      i: 1,
+                    },
+                    { t: "\n" },
+                    { t: "to commit to.", b: 1, i: 1 },
+                  ],
+                },
+              ],
+              icon: { src: "/assets/img/88693ab3e1.webp", size: 62 },
+            },
+            {
+              type: "columns",
+              gap: 20,
+              cols: [
+                {
+                  width: 508,
+                  blocks: [
+                    {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "What I’d do differently", b: 1, i: 1}] },
+                        {
+                          type: "text",
+                          runs: [
+                            { t: "Bring the ", i: 1 },
+                            { t: "sales and SE research forward", b: 1, i: 1 },
+                            {
+                              t: ", alongside customer research, not after the core design shipped. Their feedback validated our direction, but that was luck I'd rather not need twice.",
+                              i: 1,
+                            },
+                          ],
+                          size: "xs",
+                        },
+                      ],
+                      icon: { src: "/assets/img/5da835a28d.webp", size: 62 },
+                      gap: 10,
+                    },
+                  ],
+                },
+                {
+                  width: 508,
+                  blocks: [
+                    {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "What I'm proud of", b: 1, i: 1}] },
+                        {
+                          type: "text",
+                          runs: [
+                            { t: "Two disciplined bets made in the open", b: 1, i: 1 },
+                            { t: ", with every trade-off attached to an honest ", i: 1 },
+                            { t: "why", b: 1, i: 1 },
+                            { t: " and an honest ", i: 1 },
+                            { t: "when", b: 1, i: 1 },
+                            {
+                              t: ". That's harder to hold onto under a deadline than any single screen.",
+                              i: 1,
+                            },
+                          ],
+                          size: "xs",
+                        },
+                      ],
+                      icon: { src: "/assets/img/5260a2f393.webp", size: 62 },
+                      gap: 10,
+                      iconGap: 40,
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    { type: "divider" },
+    {
+      type: "stack",
+      gap: 30,
+      blocks: [
+        { type: "image", src: "/assets/img/c4e2a53782.webp", alt: "", w: 128, h: 128 },
+        { type: "heading", level: 3, runs: [{t: "Thank you for Reading", b: 1}], align: "center" },
+        {
+          type: "text",
+          runs: [
+            {
+              t: "I’m always happy to talk about software-defined networking, progressive disclosure, or how to design for enterprise trust.",
+            },
+          ],
+          align: "center",
+        },
+      ],
+    },
+    { type: "divider" },
   ],
 }
 

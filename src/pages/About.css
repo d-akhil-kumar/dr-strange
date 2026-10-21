@@ -1,0 +1,313 @@
+.about-page {
+  --navy: #17285c;
+  width: min(978px, 100% - var(--gutter) * 2);
+  display: flex;
+  flex-direction: column;
+  gap: 177px;
+  padding-bottom: 120px;
+  font-size: 16px;
+  line-height: 1.2;
+}
+.about-page b {
+  font-weight: 500;
+}
+.about-page .divider {
+  margin-block: 0;
+}
+
+/* Hello */
+.about__hello {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+.about__hello > img {
+  width: 110px;
+  height: 110px;
+}
+.about__hello .timeline {
+  margin-top: 20px;
+}
+.about__summary {
+  margin-top: 10px;
+  text-align: center;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* Section headings with memoji */
+.about__section {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+.about__head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--navy);
+  text-align: left;
+}
+.about__head img {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+}
+
+/* Timeline — horizontal on wide screens */
+.timeline {
+  position: relative;
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  width: calc(100% - 160px);
+  height: 230px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: #3b3f45;
+}
+.timeline__item {
+  position: absolute;
+  left: var(--at);
+  top: 50%;
+}
+.timeline__dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  left: -6px;
+  top: -6px;
+  border-radius: 50%;
+  background: #2e3136;
+}
+.timeline__label {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  width: max-content;
+  max-width: 220px;
+  transform: translateX(-30%);
+  font-weight: 300;
+  line-height: 19px;
+}
+.timeline__item.is-first .timeline__label {
+  transform: translateX(-30%);
+}
+.timeline__item.is-last .timeline__label {
+  transform: translateX(-70%);
+}
+.timeline__item--below .timeline__label {
+  top: 26px;
+}
+.timeline__item--above .timeline__label {
+  bottom: 26px;
+}
+.timeline__when {
+  font-weight: 400;
+}
+.timeline__when b {
+  font-weight: 600;
+}
+
+/* Teams */
+.about__teams {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 80px;
+}
+.about__team h3,
+.about__narrow h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 19px;
+}
+.about__team ul,
+.about__bullets {
+  margin-top: 12px;
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.about__team ul {
+  padding-left: 30px;
+}
+.about__team li,
+.about__bullets li {
+  position: relative;
+  padding-left: 14px;
+  line-height: 19px;
+}
+.about__team li::before,
+.about__bullets li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+}
+.about__narrow {
+  width: min(392px, 100%);
+  margin: 0 auto;
+}
+.about__narrow .about__bullets {
+  margin-top: 25px;
+  padding-left: 10px;
+}
+.about__bullets--wide {
+  width: min(661px, 100%);
+  margin: 0 auto;
+  gap: 25px;
+}
+
+/* Skills & process grids */
+.about__grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 50px;
+}
+.about__grid--skills {
+  width: min(890px, 100%);
+  margin: 0 auto;
+  row-gap: 38px;
+}
+.about__grid li {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-weight: 600;
+  line-height: 19px;
+}
+.about__grid--process {
+  row-gap: 50px;
+}
+.about__grid--process li {
+  gap: 0;
+}
+.about__grid--process li b {
+  margin: 20px 0 19px;
+  font-weight: 600;
+}
+.about__grid--process li span:last-child {
+  font-weight: 400;
+}
+.about__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--navy);
+}
+.about__closing {
+  margin-top: 10px;
+  text-align: right;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* ------------------------------------------------------------------
+   Tablet
+   ------------------------------------------------------------------ */
+@media (max-width: 1023px) {
+  .about-page {
+    gap: 120px;
+  }
+  .timeline {
+    width: calc(100% - 120px);
+  }
+  .timeline__label {
+    max-width: 170px;
+    font-size: 14px;
+  }
+  .about__grid--process {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ------------------------------------------------------------------
+   Mobile: vertical timeline, single columns
+   ------------------------------------------------------------------ */
+@media (max-width: 767px) {
+  .about-page {
+    gap: 72px;
+    font-size: 15px;
+  }
+  .about__head {
+    font-size: 20px;
+    gap: 16px;
+  }
+  .about__head img {
+    width: 48px;
+    height: 48px;
+  }
+  .about__section {
+    gap: 32px;
+  }
+  .timeline {
+    width: 100%;
+    height: auto;
+    padding-left: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .timeline::before {
+    left: 6px;
+    right: auto;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    height: auto;
+  }
+  .timeline__item {
+    position: relative;
+    left: auto;
+    top: auto;
+  }
+  .timeline__dot {
+    left: -28px;
+    top: 4px;
+  }
+  .timeline__label,
+  .timeline__item.is-first .timeline__label,
+  .timeline__item.is-last .timeline__label {
+    position: static;
+    transform: none;
+    width: auto;
+    max-width: none;
+    gap: 6px;
+    font-size: 15px;
+  }
+  .about__teams,
+  .about__grid,
+  .about__grid--process {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .about__grid--skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .about__grid--skills li {
+    gap: 12px;
+  }
+  .about__team ul {
+    padding-left: 12px;
+  }
+  .about__closing {
+    text-align: left;
+    font-size: 17px;
+  }
+}

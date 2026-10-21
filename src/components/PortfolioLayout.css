@@ -1,12 +1,14 @@
 .portfolio {
   padding: 50px 0 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 100px;
 }
 
 .portfolio__header {
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  width: min(var(--content), 100% - var(--gutter) * 2);
+  margin: 0 auto;
 }
 .portfolio__name {
   font-size: 24px;
@@ -16,7 +18,15 @@
   letter-spacing: 0.02em;
 }
 
+.portfolio__main {
+  margin-top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+}
+
 .portfolio__intro {
+  width: min(var(--narrow), 100% - var(--gutter) * 2);
   display: flex;
   flex-direction: column;
   gap: 30px;
@@ -38,16 +48,12 @@
   color: var(--green-ink);
 }
 
-.portfolio__body {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-}
 
 .tabs {
   display: flex;
   justify-content: center;
   gap: 30px;
+  max-width: 100%;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -93,6 +99,12 @@
 @media (max-width: 767px) {
   .portfolio {
     padding-top: 32px;
+  }
+  .portfolio__header {
+    gap: 24px;
+  }
+  .portfolio__main {
+    margin-top: 56px;
     gap: 56px;
   }
   .portfolio__name {

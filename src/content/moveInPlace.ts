@@ -1,11 +1,11 @@
 import type { CaseStudy } from './types'
 
-// Generated from the published Figma site, then hand-reviewed.
+// Generated from the published Figma site (cable-proud-04022221.figma.site).
 const moveInPlace: CaseStudy = {
   slug: "move-in-place",
   name: "Move-in-Place",
   accent: "#15792e",
-  next: "accessible-move",
+  next: "flow-deployment",
   title: [
     { t: "Designing for ", b: 1 },
     { t: "Zero-Touch Trust", b: 1, c: "#15792e" },
@@ -50,40 +50,20 @@ const moveInPlace: CaseStudy = {
           ],
           align: "center",
         },
+        {
+          type: "toggle",
+          items: [
+            { label: "Quick Read", href: "/move-in-place-quick-version" },
+            { label: "Full Case Study", active: true },
+          ],
+        },
       ],
     },
     {
       type: "stack",
       gap: 30,
       blocks: [
-        {
-          type: "collage",
-          bg: "#a0d5b1",
-          w: 1036,
-          h: 559,
-          items: [
-            { src: "/assets/img/c4a24dcf05.webp", alt: "home screen", x: 19.98, y: 37.57, w: 57.53, h: 66.73 },
-            {
-              src: "/assets/img/bcdd16c03b.webp",
-              alt: "",
-              x: 4.92,
-              y: 15.74,
-              w: 34.94,
-              h: 34.35,
-              shadow: "rgba(0, 0, 0, 0.1) 4px 4px 4px 0px",
-            },
-            {
-              src: "/assets/img/bfc953ffc7.webp",
-              alt: "what's this",
-              x: 71.33,
-              y: 19.32,
-              w: 23.84,
-              h: 55.1,
-              shadow: "rgba(0, 0, 0, 0.1) -4px 4px 10px 0px",
-            },
-            { src: "/assets/img/070332f2ad.webp", alt: "move popoover", x: 7.24, y: 63.51, w: 13.9, h: 32.56 },
-          ],
-        },
+        { type: "image", src: "/assets/img/e693189418.webp", alt: "", w: 1036, h: 559 },
         {
           type: "columns",
           gap: 143,
@@ -92,24 +72,28 @@ const moveInPlace: CaseStudy = {
               width: 232,
               blocks: [
                 { type: "heading", level: 4, runs: [{t: "Role and Timelines", b: 1}] },
-                { type: "text", runs: [{t: "Lead UX Designer, Strategy"}] },
-                { type: "text", runs: [{t: "~ 1 Year"}] },
+                {
+                  type: "text",
+                  runs: [{t: "Lead UX Designer, strategy, IA, interaction & systems"}],
+                  weight: 500,
+                },
+                { type: "text", runs: [{t: "~ 1 Year"}], weight: 500 },
               ],
             },
             {
               width: 253,
               blocks: [
                 { type: "heading", level: 4, runs: [{t: "Collaborations", b: 1}] },
-                { type: "text", runs: [{t: "UX Researcher:", b: 1}, {t: " Tamalika Chatterjee"}] },
-                { type: "text", runs: [{t: "Principal PM:", b: 1}, {t: " Snehansu Chatterjee"}] },
+                { type: "text", runs: [{t: "UX Researcher"}], weight: 500 },
+                { type: "text", runs: [{t: "Principal PM"}], weight: 500 },
               ],
             },
             {
               width: 265,
               blocks: [
                 { type: "heading", level: 4, runs: [{t: "Collaborations (Engineering)", b: 1}] },
-                { type: "text", runs: [{t: "Engineering Director: ", b: 1}, {t: "Amit Agrawal"}] },
-                { type: "text", runs: [{t: "Engineering Lead: ", b: 1}, {t: "Parag Rahangdale"}] },
+                { type: "text", runs: [{t: "Engineering Director"}], weight: 500 },
+                { type: "text", runs: [{t: "Engineering Lead"}], weight: 500 },
               ],
             },
           ],
@@ -1206,7 +1190,7 @@ const moveInPlace: CaseStudy = {
                   runs: [
                     { t: "Sequential Logic: ", b: 1 },
                     {
-                      t: "Users can drag-and-drop VMs into defined stages (e.g. Stage 1: Dev Test → Stage 2: Non-Critical → Stage 3: Production).",
+                      t: "Users can add VMs into defined stages (e.g. Stage 1: Dev Test → Stage 2: Non-Critical → Stage 3: Production).",
                     },
                   ],
                   gap: 1,
@@ -1745,7 +1729,6 @@ const moveInPlace: CaseStudy = {
           level: 2,
           runs: [{t: "Execution Part 3 : Designing the \"Undo\" Button for Data Centers", b: 1}],
         },
-        { type: "heading", level: 3, runs: [{t: "The \"Empty State\" as an Educator", b: 1}] },
         {
           type: "stack",
           gap: 0,
@@ -2193,6 +2176,7 @@ const moveInPlace: CaseStudy = {
         },
       ],
     },
+    { type: "divider" },
   ],
 }
 

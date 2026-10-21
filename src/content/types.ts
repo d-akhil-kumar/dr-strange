@@ -37,18 +37,47 @@ export interface CollageItem {
   h: number
   radius?: number
   shadow?: string
+  /** show only a window of the image: inner image box as % of the item */
+  crop?: { x: number; y: number; w: number; h: number }
 }
 
 export type Block =
   | { type: 'heading'; level: 1 | 2 | 3 | 4 | 5; runs: Run[]; align?: 'center' }
-  | { type: 'text'; runs: Run[]; align?: 'center'; gap?: number; size?: 'xs' | 'lg' }
+  | { type: 'text'; runs: Run[]; align?: 'center'; gap?: number; size?: 'xs' | 'md' | 'lg'; weight?: 300 | 500 }
   | { type: 'spacer' }
   | ListBlock
-  | { type: 'image'; src: string; alt?: string; w: number; h: number }
+  | {
+      type: 'image'
+      src: string
+      alt?: string
+      w: number
+      h: number
+      /** image position inside a smaller window, as % of the window */
+      crop?: { x: number; y: number; w: number; h: number }
+      /** hairline border around the image */
+      outline?: 1
+      /** whole image is a link */
+      href?: string
+    }
   /** autoplaying, muted screen recording; `frame` draws a thick coloured border */
   | { type: 'video'; src: string; w: number; h: number; frame?: string }
   /** bordered note with an optional illustration on the left */
-  | { type: 'callout'; blocks: Block[]; icon?: { src: string; size: number }; gap?: number; iconGap?: number }
+  | {
+      type: 'callout'
+      blocks: Block[]
+      icon?: { src: string; size: number }
+      gap?: number
+      iconGap?: number
+      bg?: string
+      border?: string
+      /** icon sits above the text instead of beside it */
+      stacked?: 1
+    }
+  | { type: 'button'; label: string; href: string; variant: 'filled' | 'outline' }
+  /** segmented switch between versions of a case study */
+  | { type: 'toggle'; items: { label: string; href?: string; active?: true }[] }
+  | { type: 'chips'; items: { runs: Run[]; bg: string; color?: string }[] }
+  | { type: 'link'; href?: string; blocks: Block[] }
   | { type: 'embed'; src: string; title: string; w: number; h: number }
   | { type: 'divider' }
   | { type: 'collage'; bg: string; w: number; h: number; items: CollageItem[] }
@@ -64,4 +93,12 @@ export interface CaseStudy {
   accent: string
   blocks: Block[]
   next: string
+}
+
+/** A Studio sub-page: a gallery of artwork, rendered with the same block set. */
+export interface StudioPage {
+  slug: string
+  name: string
+  next: string
+  blocks: Block[]
 }

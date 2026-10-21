@@ -1,0 +1,38 @@
+.resume-doc {
+  width: min(800px, 100% - var(--gutter) * 2);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.resume-doc__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+.resume-doc__contact {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.resume-doc__contact a {
+  text-decoration: none;
+}
+.resume-doc__contact a.u {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.resume-doc__contact a:hover {
+  color: var(--cta-ink);
+}
+.resume-doc .list > li + li {
+  margin-top: 0;
+}
