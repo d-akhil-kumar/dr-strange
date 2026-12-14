@@ -184,7 +184,7 @@ const flowDeployment: CaseStudy = {
                     {
                       type: "heading",
                       level: 5,
-                      runs: [{t: "~3.1X Rise in New Nutanix Flow Deployments/Month", b: 1}],
+                      runs: [{t: "19% Rise in New Nutanix \nFlow Deployments", b: 1}],
                       align: "center",
                     },
                   ],
@@ -196,7 +196,7 @@ const flowDeployment: CaseStudy = {
                     {
                       type: "heading",
                       level: 5,
-                      runs: [{t: "78% Uptick in Deployment Wizard Completion Rate", b: 1}],
+                      runs: [{t: "81% Uptick in Deployment Wizard Completion Rate", b: 1}],
                       align: "center",
                     },
                   ],
@@ -208,7 +208,7 @@ const flowDeployment: CaseStudy = {
                     {
                       type: "heading",
                       level: 5,
-                      runs: [{t: "24% Deployments are Multi-Cluster Ones", b: 1}],
+                      runs: [{t: "11% Deployments are Multi-Cluster Ones", b: 1}],
                       align: "center",
                     },
                   ],
@@ -580,7 +580,7 @@ const flowDeployment: CaseStudy = {
                       runs: [
                         { t: "Day-one felt like a trap: ", b: 1 },
                         {
-                          t: "Customers deployed once on a non-prod cluster to avoid an irreversible commitment — then never promoted it. Stuck in a permanent pilot.",
+                          t: "Customers deployed once on a non-prod cluster to avoid an irreversible commitment, then never promoted it. Stuck in a permanent pilot.",
                         },
                       ],
                     },
@@ -1902,7 +1902,278 @@ const flowDeployment: CaseStudy = {
             },
           ],
         },
-        { type: "divider" },
+      ],
+    },
+    { type: "divider" },
+    {
+      type: "stack",
+      gap: 30,
+      blocks: [
+        { type: "heading", level: 2, runs: [{t: "Next release · Pitched as a UX direction", b: 1}] },
+        {
+          type: "stack",
+          gap: 30,
+          blocks: [
+            { type: "heading", level: 3, runs: [{t: "Day 2 outgrew its page", b: 1}] },
+            {
+              type: "stack",
+              gap: 20,
+              blocks: [
+                {
+                  type: "stack",
+                  gap: 0,
+                  blocks: [
+                    {
+                      type: "text",
+                      runs: [
+                        { t: "Every release added something to the day-2 page: ", b: 1 },
+                        {
+                          t: "a capability, a scale setting, a resiliency row, an allocation box. It was a single column, and every addition pushed the rest further down.",
+                        },
+                      ],
+                    },
+                    {
+                      type: "text",
+                      runs: [
+                        {
+                          t: "That works with five rows, but not for a product that grows every release. Health, cluster placement, capabilities, resource use and backups were all rows of equal weight in one list, so nothing stood out. Backups were about to add cluster, object-store and later cloud targets, so the column was only going to get longer.",
+                        },
+                      ],
+                    },
+                  ],
+                },
+                {
+                  type: "callout",
+                  blocks: [
+                    {
+                      type: "text",
+                      runs: [
+                        { t: "The direction: ", b: 1, i: 1 },
+                        {
+                          t: "Rather than add more rows, I proposed changing the structure. The Summary becomes a set of widgets, like other Prism Central dashboards, and backups move to their own Resiliency tab.",
+                          i: 1,
+                        },
+                      ],
+                    },
+                  ],
+                  icon: { src: "/assets/img/cfb3e51a98.webp", size: 62 },
+                },
+                { type: "image", src: "/assets/img/5804b02aef.webp", alt: "", w: 1036, h: 719 },
+              ],
+            },
+            {
+              type: "stack",
+              gap: 20,
+              blocks: [
+                { type: "heading", level: 3, runs: [{t: "Why this direction: Why a dashboard, and not a longer page?", b: 1}] },
+            {
+              type: "columns",
+              gap: 20,
+              cols: [
+                {
+                  width: 508,
+                  blocks: [
+                    {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "Pitch-1", b: 1, i: 1, c: "#1856ad"}], size: "xs" },
+                        { type: "text", runs: [{t: "Each section gets its own weight", b: 1}] },
+                        {
+                          type: "text",
+                          runs: [
+                            {
+                              t: "Details, clusters, capabilities, resource use and compatibility are separate widgets, each sized to its content. Health and placement are at the top, where the first question gets asked.",
+                            },
+                          ],
+                          size: "xs",
+                        },
+                      ],
+                      gap: 10,
+                    },
+                  ],
+                },
+                {
+                  width: 508,
+                  blocks: [
+                    {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "Pitch-2", b: 1, i: 1, c: "#1856ad"}], size: "xs" },
+                        { type: "text", runs: [{t: "Quick to scan, detail on demand", b: 1}] },
+                        {
+                          type: "text",
+                          runs: [
+                            {
+                              t: "Capabilities show only their status until you expand a row. Then you see the policy model and the real limits in place, so the summary stays short until someone asks for more.",
+                            },
+                          ],
+                          size: "xs",
+                        },
+                      ],
+                      gap: 10,
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              type: "columns",
+              gap: 20,
+              cols: [
+                {
+                  width: 508,
+                  blocks: [
+                    {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "Pitch-3", b: 1, i: 1, c: "#1856ad"}], size: "xs" },
+                        { type: "text", runs: [{t: "Built from Prism Central patterns", b: 1}] },
+                        {
+                          type: "text",
+                          runs: [
+                            {
+                              t: "Summary and Resiliency tabs, card widgets and table headers match other PC pages. Admins move between Flow and the rest of PC without learning a new layout.",
+                            },
+                          ],
+                          size: "xs",
+                        },
+                      ],
+                      gap: 10,
+                    },
+                  ],
+                },
+                {
+                  width: 508,
+                  blocks: [
+                    {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "Pitch-4", b: 1, i: 1, c: "#1856ad"}], size: "xs" },
+                        { type: "text", runs: [{t: "Usage, not just allocation", b: 1}] },
+                        {
+                          type: "text",
+                          runs: [
+                            {
+                              t: "Resource Consumption shows CPU, memory and storage used against what was allocated, as a trend over a time range you pick. This is the visibility we saw in Calico and wanted for Sam's finance question.",
+                            },
+                          ],
+                          size: "xs",
+                        },
+                      ],
+                      gap: 10,
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              type: "columns",
+              gap: 20,
+              cols: [
+                {
+                  width: 508,
+                  blocks: [
+                    {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "Pitch-3", b: 1, i: 1, c: "#1856ad"}], size: "xs" },
+                        { type: "text", runs: [{t: "Problems and actions where they belong", b: 1}] },
+                        {
+                          type: "text",
+                          runs: [
+                            {
+                              t: "Compatibility issues like Upgrade AOS and Not supported have their own widget instead of sitting three scrolls down. Manage Capabilities and Scale and Check for Updates sit next to what they change.",
+                            },
+                          ],
+                          size: "xs",
+                        },
+                      ],
+                      gap: 10,
+                    },
+                  ],
+                },
+                {
+                  width: 508,
+                  blocks: [
+                    {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "Pitch-4", b: 1, i: 1, c: "#1856ad"}], size: "xs" },
+                        { type: "text", runs: [{t: "Backups get their own space", b: 1}] },
+                        {
+                          type: "text",
+                          runs: [
+                            {
+                              t: "Resiliency is a separate page with one table per target type. Adding cloud targets next to cluster and S3 targets means adding a table, not redesigning the page. And the deployment summary stays about the deployment.",
+                            },
+                          ],
+                          size: "xs",
+                        },
+                      ],
+                      gap: 10,
+                    },
+                  ],
+                },
+              ],
+            },
+              ],
+            },
+            { type: "image", src: "/assets/img/2e22b3033e.webp", alt: "", w: 1036, h: 719 },
+            { type: "image", src: "/assets/img/e925c57419.webp", alt: "", w: 1036, h: 719 },
+            {
+              type: "text",
+              runs: [
+                {
+                  t: "The structure also handles growth. A new capability becomes a row in an existing widget, a new service becomes a widget, and a new area becomes a tab. The page can grow without getting longer, and every release doesn't have to argue about where things go.",
+                },
+              ],
+            },
+            {
+              type: "stack",
+              gap: 20,
+              blocks: [
+                { type: "heading", level: 3, runs: [{t: "Pitched as a UX direction, then moved to the next release", b: 1}] },
+                {
+                  type: "stack",
+                  gap: 0,
+                  blocks: [
+                    {
+                      type: "text",
+                      runs: [
+                        {
+                          t: "I pitched this to product and engineering as a fix for a structural problem, not a visual refresh. The current page couldn't take the roadmap without getting worse with each release. The direction was agreed. The cost was engineering.",
+                        },
+                      ],
+                    },
+                    {
+                      type: "text",
+                      runs: [
+                        {
+                          t: "The Resource Consumption widget needs usage data from the controller VMs, collected and stored over time, and that pipeline doesn't exist yet. The Resiliency tab depends on the backup and restore backend. Rebuilding a page that was already shipping, in the same release as our two main bets, would have put both of them at risk.",
+                        },
+                      ],
+                    },
+                    { type: "text", runs: [{t: "So we agreed on an order."}] },
+                    {
+                      type: "list",
+                      ordered: false,
+                      items: [
+                        { runs: [{t: "This release ships the single-column page with the day-2 fixes from testing."}] },
+                        {
+                          runs: [
+                            {
+                              t: "The dashboard comes in the next release, together with backup and restore and consumption monitoring, the two features that need it most.",
+                            },
+                          ],
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
       ],
     },
     { type: "divider" },
@@ -2015,7 +2286,114 @@ const flowDeployment: CaseStudy = {
                   ],
                   gap: 1,
                 },
+                { runs: [{t: "A new revamped, widget based day-2 page to manage all things Flow."}], gap: 1 },
                 { runs: [{t: "A guided sizing calculator for pre-sales."}] },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    { type: "divider" },
+    {
+      type: "stack",
+      gap: 30,
+      blocks: [
+        { type: "heading", level: 2, runs: [{t: "Results: how we did against what we set", b: 1}] },
+        {
+          type: "stack",
+          gap: 30,
+          blocks: [
+            {
+              type: "text",
+              runs: [
+                {
+                  t: "Two quarters after GA, we went back to the seven metrics defined earlier. Three hit the target, two moved without getting there, one missed, and one is too early to call. The misses taught us more than the hits.",
+                },
+              ],
+            },
+            { type: "image", src: "/assets/img/f8d7c61987.webp", alt: "", w: 1036, h: 542 },
+          ],
+        },
+        { type: "divider" },
+        {
+          type: "stack",
+          gap: 20,
+          blocks: [
+            { type: "heading", level: 3, runs: [{t: "What the numbers told us", b: 1}] },
+            {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "Learning-1", b: 1, i: 1, c: "#1856ad"}], size: "xs" },
+                        { type: "text", runs: [{t: "Finishing got easy. Starting is still the hurdle.", b: 1}] },
+                        {
+                          type: "text",
+                          runs: [
+                            {
+                              t: "Completion jumped to 81%, but adoption stopped at 19%. Most of the gain came from customers turning on core networking only. The wizard isn't the bottleneck any more; deciding to open it is. That's a discovery and pre-sales problem, and it's why the sizing calculator moved up the roadmap.",
+                            },
+                          ],
+                          size: "xs",
+                        },
+                      ],
+                      gap: 10,
+                    },
+            {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "Learning-2", b: 1, i: 1, c: "#1856ad"}], size: "xs" },
+                        { type: "text", runs: [{t: "Defaults beat options", b: 1}] },
+                        {
+                          type: "text",
+                          runs: [
+                            {
+                              t: "68% of customers kept the Standard preset, so many still reserve more than they use, and footprint fell 22% instead of 30%. Making Custom easier to choose didn't change that. A smaller, smarter default will move it more than more controls.",
+                            },
+                          ],
+                          size: "xs",
+                        },
+                      ],
+                      gap: 10,
+                    },
+            {
+                      type: "callout",
+                      blocks: [
+                        { type: "text", runs: [{t: "Learning-3", b: 1, i: 1, c: "#1856ad"}], size: "xs" },
+                        { type: "text", runs: [{t: "We designed for confidence. The blocker was infrastructure.", b: 1}] },
+                        {
+                          type: "text",
+                          runs: [
+                            {
+                              t: "Multi-cluster barely moved. Exit interviews kept saying the same thing: customers trusted it, but didn't have three clusters on a shared VLAN with nine free IPs. Explaining a prerequisite clearly doesn't make it go away. We've taken this to engineering as a requirements problem, not a UX one.",
+                            },
+                          ],
+                          size: "xs",
+                        },
+                      ],
+                      gap: 10,
+                    },
+            {
+              type: "stack",
+              gap: 0,
+              blocks: [
+                {
+                  type: "text",
+                  runs: [
+                    { t: "Day 2 is too early to call. ", b: 1 },
+                    {
+                      t: "17% used Manage Capabilities and Scale within 90 days, and most of those raised scale rather than adding a capability. Many deployments are only one quarter old, so we'll judge this at the 6-month mark.",
+                    },
+                  ],
+                },
+                {
+                  type: "text",
+                  runs: [
+                    { t: "Fewer tickets, but a new kind. ", b: 1 },
+                    {
+                      t: "Sizing tickets fell 38%, past the target. But about 1 in 5 of the remaining ones are now \"how do I turn a capability off?\" Additive-only was the right call for this release, and this is the evidence for deselection, already first on the roadmap.",
+                    },
+                  ],
+                },
               ],
             },
           ],
@@ -2039,7 +2417,7 @@ const flowDeployment: CaseStudy = {
                 {
                   type: "heading",
                   level: 5,
-                  runs: [{t: "~3.1X Rise in New Nutanix Flow Deployments/Month", b: 1}],
+                  runs: [{t: "19% Rise in New Nutanix \nFlow Deployments", b: 1}],
                   align: "center",
                 },
               ],
@@ -2051,7 +2429,7 @@ const flowDeployment: CaseStudy = {
                 {
                   type: "heading",
                   level: 5,
-                  runs: [{t: "78% Uptick in Deployment Wizard Completion Rate", b: 1}],
+                  runs: [{t: "81% Uptick in Deployment Wizard Completion Rate", b: 1}],
                   align: "center",
                 },
               ],
@@ -2063,7 +2441,7 @@ const flowDeployment: CaseStudy = {
                 {
                   type: "heading",
                   level: 5,
-                  runs: [{t: "24% Deployments are Multi-Cluster Ones", b: 1}],
+                  runs: [{t: "11% Deployments are Multi-Cluster Ones", b: 1}],
                   align: "center",
                 },
               ],
@@ -2196,7 +2574,6 @@ const flowDeployment: CaseStudy = {
         },
       ],
     },
-    { type: "divider" },
   ],
 }
 

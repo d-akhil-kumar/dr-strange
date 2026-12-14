@@ -493,7 +493,7 @@ const moveInPlaceQuick: CaseStudy = {
                   type: "text",
                   runs: [
                     {
-                      t: "Planning 1, 000 VMs became a review task instead of a build task, and a failure only affects one stage.",
+                      t: "Planning 1,000 VMs became a review task instead of a build task, and a failure only affects one stage.",
                     },
                   ],
                 },

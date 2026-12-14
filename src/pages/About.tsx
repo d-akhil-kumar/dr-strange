@@ -9,6 +9,10 @@ interface Milestone {
   when: string
   where: string
   lead: ReactNode
+  /** replaces the default "<b>when</b>, where" line */
+  label?: ReactNode
+  /** horizontal offset of the label relative to its dot, on wide screens */
+  shift?: string
 }
 
 const life: Milestone[] = [
@@ -22,7 +26,27 @@ const design: Milestone[] = [
   { at: 36.8, side: 'above', when: '2021', where: 'Nutanix', lead: <>Joined as a <b>UX Design Intern</b></> },
   { at: 65, side: 'below', when: '2022', where: 'Nutanix', lead: <>Joined as a <b>full time UX Designer-2</b></> },
   { at: 88.5, side: 'above', when: '2024', where: 'Nutanix', lead: <>Promoted to <b>UX Designer-3</b></> },
-  { at: 100, side: 'below', when: 'Present', where: 'Nutanix', lead: <b>UX Designer-3</b> },
+  {
+    at: 100,
+    side: 'below',
+    when: 'Sept 2026 and Present',
+    where: 'Nutanix',
+    label: (
+      <>
+        <b>Sept 2026 and Present,</b>
+        <br />
+        Nutanix
+      </>
+    ),
+    shift: '-13%',
+    lead: (
+      <>
+        <b>Promoted</b> <span className="timeline__plain">to</span>
+        <br />
+        <b>UX Designer-4</b>
+      </>
+    ),
+  },
 ]
 
 const worked: { team: string; items: string[] }[] = [
@@ -64,12 +88,16 @@ function Timeline({ items, label }: { items: Milestone[]; label: string }) {
         <li
           key={m.when + m.where}
           className={`timeline__item timeline__item--${m.side}${m.at === 0 ? ' is-first' : ''}${m.at === 100 ? ' is-last' : ''}`}
-          style={{ '--at': `${m.at}%` } as CSSProperties}
+          style={{ '--at': `${m.at}%`, ...(m.shift ? { '--shift': m.shift } : {}) } as CSSProperties}
         >
           <span className="timeline__dot" aria-hidden="true" />
           <span className="timeline__label">
             <span className="timeline__when">
-              <b>{m.when}</b>, {m.where}
+              {m.label ?? (
+                <>
+                  <b>{m.when}</b>, {m.where}
+                </>
+              )}
             </span>
             <span className="timeline__lead">{m.lead}</span>
           </span>

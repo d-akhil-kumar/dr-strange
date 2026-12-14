@@ -108,6 +108,17 @@
 .timeline__item.is-last .timeline__label {
   transform: translateX(-70%);
 }
+@media (min-width: 1200px) {
+  .timeline__item .timeline__label {
+    transform: translateX(var(--shift, -30%));
+  }
+  .timeline__item.is-last .timeline__label {
+    transform: translateX(var(--shift, -70%));
+  }
+}
+.timeline__plain {
+  font-weight: 400;
+}
 .timeline__item--below .timeline__label {
   top: 26px;
 }

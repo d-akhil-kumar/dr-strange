@@ -1241,7 +1241,7 @@ const moveInPlace: CaseStudy = {
               type: "text",
               runs: [
                 {
-                  t: "While adding VMs to stage, selecting specific VMs is daunting when the list is 1, 000+ rows long. Scrolling is impossible, and Admins rarely memorise IP addresses",
+                  t: "While adding VMs to stage, selecting specific VMs is daunting when the list is 1,000+ rows long. Scrolling is impossible, and Admins rarely memorise IP addresses",
                 },
               ],
             },

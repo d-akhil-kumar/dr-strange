@@ -90,7 +90,7 @@ const resume: Block = {
               type: "text",
               runs: [
                 { t: "Tools: ", b: 1 },
-                { t: "Figma, Framer, Adobe Creative Cloud, HTML/CSS, JavaScript, Python, D3.js" },
+                { t: "Figma, Framer, Claude, Cursor, Adobe Creative Cloud, HTML/CSS, JavaScript, Python, D3.js" },
               ],
             },
           ],
@@ -110,7 +110,30 @@ const resume: Block = {
             {
               type: "heading",
               level: 4,
-              runs: [{t: "NUTANIX | UX DESIGNER III | ", b: 1}, {t: "Aug 2024 – Present", b: 1, c: "#586678"}],
+              runs: [{t: "NUTANIX | UX DESIGNER IV | ", b: 1}, {t: "October 2026 – Present", b: 1, c: "#586678"}],
+            },
+            {
+              type: "list",
+              ordered: false,
+              items: [
+                {
+                  runs: [
+                    { t: "Leading UX Design and research for", b: 1 },
+                    { t: " Nutanix Storage, Flow Virtual Networking, and Nutanix Move." },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          type: "stack",
+          gap: 10,
+          blocks: [
+            {
+              type: "heading",
+              level: 4,
+              runs: [{t: "NUTANIX | UX DESIGNER III | ", b: 1}, {t: "Aug 2024 – September 2026", b: 1, c: "#586678"}],
             },
             {
               type: "list",
@@ -162,7 +185,7 @@ const resume: Block = {
                   runs: [
                     { t: "Shaped Prism Central backup, restore, and scale-out experiences", b: 1 },
                     {
-                      t: " supporting 2, 000+ customer adoptions and 70% feature adoption within 90 days; also advanced WCAG 2.1 AA practices across Move and AOS Storage.",
+                      t: " supporting 2,000+ customer adoptions and 70% feature adoption within 90 days; also advanced WCAG 2.1 AA practices across Move and AOS Storage.",
                     },
                   ],
                 },
@@ -245,7 +268,7 @@ const resume: Block = {
                   runs: [
                     { t: "Led research and end-to-end UX for Files Migration", b: 1 },
                     {
-                      t: " contributing to 4, 000+ active customer adoptions, 23% growth in Nutanix Move adoption, and 12% growth in Nutanix Files adoption",
+                      t: " contributing to 4,000+ active customer adoptions, 23% growth in Nutanix Move adoption, and 12% growth in Nutanix Files adoption",
                     },
                   ],
                 },
@@ -333,7 +356,7 @@ const resume: Block = {
     {
       type: "button",
       label: "Download PDF",
-      href: "https://drive.google.com/file/d/1Fl88L0eY0hcVhGYsNl0H6mADJTdYRu32/view?usp=sharing",
+      href: "https://drive.google.com/file/d/14fWzyq_QjuE2u2T6XQ_fCzOMONDiH3Sk/view?usp=sharing",
       variant: "outline",
     },
   ],

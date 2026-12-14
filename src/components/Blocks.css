@@ -235,6 +235,8 @@ video.media {
   .cols {
     flex-direction: column;
     align-items: stretch;
+    /* stacked columns keep the design's spacing instead of a fixed gap */
+    row-gap: clamp(16px, var(--gap, 40px), 40px);
   }
   .cols__col {
     flex-basis: auto;

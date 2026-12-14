@@ -914,7 +914,7 @@ const moveInPlaceFull: CaseStudy = {
                     {
                       type: "callout",
                       blocks: [
-                        { type: "text", runs: [{t: "Insight-3", b: 1, i: 1, c: "#1856ad"}], size: "xs" },
+                        { type: "text", runs: [{t: "Insight-4", b: 1, i: 1, c: "#1856ad"}], size: "xs" },
                         { type: "text", runs: [{t: "Predictability beats delight", b: 1}] },
                         {
                           type: "text",
@@ -1739,7 +1739,7 @@ const moveInPlaceFull: CaseStudy = {
                       runs: [
                         { t: "The Default Order: ", b: 1 },
                         {
-                          t: "Asking admins to arrange 1, 000 VMs from scratch is a huge task, and many clusters don't need that much care. The system analyzes the cluster and proposes a default order (hosts first for availability, dependencies kept together). ",
+                          t: "Asking admins to arrange 1,000 VMs from scratch is a huge task, and many clusters don't need that much care. The system analyzes the cluster and proposes a default order (hosts first for availability, dependencies kept together). ",
                         },
                         {
                           t: "The admin's job changes from building a plan, which is hard, to reviewing one, which is easy",
@@ -1776,7 +1776,7 @@ const moveInPlaceFull: CaseStudy = {
                   runs: [
                     { t: "An approach we dropped: ", b: 1, i: 1 },
                     {
-                      t: "My first concept was a drag-and-drop board with stages as columns. It tested well with 20 VMs and fell apart at 1, 000: columns overflowed, drag targets got tiny, and keyboard users had no clear path. Vertically stacked, collapsible stages with explicit \"Move this stage\" controls scaled and were accessible",
+                      t: "My first concept was a drag-and-drop board with stages as columns. It tested well with 20 VMs and fell apart at 1,000: columns overflowed, drag targets got tiny, and keyboard users had no clear path. Vertically stacked, collapsible stages with explicit \"Move this stage\" controls scaled and were accessible",
                       i: 1,
                     },
                   ],
@@ -1799,7 +1799,7 @@ const moveInPlaceFull: CaseStudy = {
                   type: "text",
                   runs: [
                     {
-                      t: "While adding VMs to stage, selecting specific VMs is daunting when the list is 1, 000+ rows long. Scrolling is impossible, and Admins rarely memorise IP addresses",
+                      t: "While adding VMs to stage, selecting specific VMs is daunting when the list is 1,000+ rows long. Scrolling is impossible, and Admins rarely memorise IP addresses",
                     },
                   ],
                 },
@@ -2817,7 +2817,6 @@ const moveInPlaceFull: CaseStudy = {
         },
       ],
     },
-    { type: "divider" },
   ],
 }
 

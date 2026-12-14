@@ -1440,7 +1440,6 @@ const accessibleMove: CaseStudy = {
         },
       ],
     },
-    { type: "divider" },
   ],
 }
 

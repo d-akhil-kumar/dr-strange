@@ -213,6 +213,7 @@ export function BlockView({ block }: { block: Block }) {
           style={
             {
               '--cols': block.cols.length,
+              '--gap': `${block.gap}px`,
               columnGap: `min(${block.gap}px, ${gapPct.toFixed(2)}%)`,
               // a row never grows beyond its design width (keeps mosaics flush and centred)
               maxWidth: total + block.gap * (block.cols.length - 1),
