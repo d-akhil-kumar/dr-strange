@@ -56,6 +56,10 @@ export type Block =
       crop?: { x: number; y: number; w: number; h: number }
       /** hairline border around the image */
       outline?: 1
+      /** white padded surface (20px) even in dark mode for transparent dark-ink diagrams */
+      whiteCanvas?: 1
+      /** disable zoom hover box/chrome for inline card illustrations */
+      noZoom?: 1
       /** whole image is a link */
       href?: string
     }
@@ -81,7 +85,7 @@ export type Block =
   | { type: 'embed'; src: string; title: string; w: number; h: number }
   | { type: 'divider' }
   | { type: 'collage'; bg: string; w: number; h: number; items: CollageItem[] }
-  | { type: 'tile'; src: string; size: number; icon: number }
+  | { type: 'tile'; src: string; size: number; icon: number; icons?: { src: string; alt?: string }[] }
   | { type: 'columns'; cols: { width: number; blocks: Block[] }[]; gap: number; variant?: 'cards' | 'meta' | 'split' }
   | { type: 'stack'; gap: number; blocks: Block[]; align?: 'center' }
 

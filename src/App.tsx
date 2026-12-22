@@ -20,6 +20,8 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const location = useLocation()
+
   return (
     <>
       <a className="skip-link" href="#main">
@@ -27,28 +29,30 @@ export default function App() {
       </a>
       <ScrollToTop />
       <Lightbox />
-      <Routes>
-        <Route element={<PortfolioLayout />}>
-          <Route index element={<Work />} />
-          <Route path="studio" element={<Studio />} />
-          <Route path="resume" element={<Resume />} />
-          <Route path="about" element={<About />} />
-        </Route>
+      <div key={location.pathname} className="route-transition">
+        <Routes location={location}>
+          <Route element={<PortfolioLayout />}>
+            <Route index element={<Work />} />
+            <Route path="studio" element={<Studio />} />
+            <Route path="resume" element={<Resume />} />
+            <Route path="about" element={<About />} />
+          </Route>
 
-        {Object.keys(caseStudies).map(slug => (
-          <Route key={slug} path={slug} element={<CaseStudyPage slug={slug} />} />
-        ))}
-        {Object.keys(studioPages).map(slug => (
-          <Route key={slug} path={slug} element={<StudioDetailPage slug={slug} />} />
-        ))}
+          {Object.keys(caseStudies).map(slug => (
+            <Route key={slug} path={slug} element={<CaseStudyPage slug={slug} />} />
+          ))}
+          {Object.keys(studioPages).map(slug => (
+            <Route key={slug} path={slug} element={<StudioDetailPage slug={slug} />} />
+          ))}
 
-        {/* keep the original Figma Sites URLs working */}
-        <Route path="artwork" element={<Navigate to="/studio" replace />} />
-        <Route path="resume-2" element={<Navigate to="/resume" replace />} />
-        <Route path="about-me" element={<Navigate to="/about" replace />} />
+          {/* keep the original Figma Sites URLs working */}
+          <Route path="artwork" element={<Navigate to="/studio" replace />} />
+          <Route path="resume-2" element={<Navigate to="/resume" replace />} />
+          <Route path="about-me" element={<Navigate to="/about" replace />} />
 
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </div>
     </>
   )
 }

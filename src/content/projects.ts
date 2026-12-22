@@ -1,16 +1,19 @@
 import type { CaseStudy, CollageItem, Run, StudioPage } from './types'
-import moveInPlaceQuick from './moveInPlaceQuick'
-import moveInPlaceFull from './moveInPlaceFull'
-import moveInPlace from './moveInPlace'
-import accessibleMove from './accessibleMove'
-import flowDeployment from './flowDeployment'
 import illustrations from './illustrations'
 import dataViz from './dataViz'
 import branding from './branding'
+import moveInPlaceQuick from './v2/moveInPlaceQuickV2'
+import moveInPlaceFull from './v2/moveInPlaceFullV2'
+import flowDeployment from './v2/flowDeploymentV2'
+import accessibleMove from './v2/accessibleMoveV2'
 
-export const caseStudies: Record<string, CaseStudy> = Object.fromEntries(
-  [moveInPlaceQuick, moveInPlaceFull, moveInPlace, flowDeployment, accessibleMove].map(c => [c.slug, c]),
-)
+export const caseStudies: Record<string, CaseStudy> = {
+  [moveInPlaceQuick.slug]: moveInPlaceQuick,
+  [moveInPlaceFull.slug]: moveInPlaceFull,
+  'move-in-place': moveInPlaceFull,
+  [flowDeployment.slug]: flowDeployment,
+  [accessibleMove.slug]: accessibleMove,
+}
 
 export const studioPages: Record<string, StudioPage> = Object.fromEntries(
   [illustrations, dataViz, branding].map(p => [p.slug, p]),
@@ -20,6 +23,9 @@ export const studioPages: Record<string, StudioPage> = Object.fromEntries(
 export interface ProjectCard {
   slug: string
   title: Run[]
+  tag: string
+  metric: string
+  accent: string
   bg: string
   /** card size in design pixels (1036 × 559 for the wide card, 518 × 500 for halves) */
   w: number
@@ -35,7 +41,10 @@ export interface ProjectCard {
 const pct = (v: number, of: number) => Math.round((v / of) * 10000) / 100
 
 /** Converts absolute design coordinates (relative to the card) into collage percentages. */
-function place(card: { w: number; h: number; titleHeight: number }, items: (Omit<CollageItem, 'x' | 'y' | 'w' | 'h'> & { box: [number, number, number, number] })[]): CollageItem[] {
+function place(
+  card: { w: number; h: number; titleHeight: number },
+  items: (Omit<CollageItem, 'x' | 'y' | 'w' | 'h'> & { box: [number, number, number, number] })[],
+): CollageItem[] {
   const artH = card.h - card.titleHeight
   return items.map(({ box: [x, y, w, h], ...rest }) => ({
     ...rest,
@@ -56,6 +65,9 @@ export const projects: ProjectCard[] = [
   {
     slug: moveInPlaceQuick.slug,
     wide: true,
+    tag: 'Cluster Conversion · Nutanix Move',
+    metric: '250+ EA Conversions · +17% Move Installs',
+    accent: '#0e4e25',
     bg: '#a0d5b1',
     pad: 30,
     ...wideCard,
@@ -74,6 +86,9 @@ export const projects: ProjectCard[] = [
   },
   {
     slug: flowDeployment.slug,
+    tag: 'SDN & Resiliency · Nutanix Flow',
+    metric: '+19% Deployments · 81% Completion',
+    accent: '#8a5a00',
     bg: '#ffde85',
     pad: 20,
     ...halfCard,
@@ -100,6 +115,9 @@ export const projects: ProjectCard[] = [
   },
   {
     slug: accessibleMove.slug,
+    tag: 'Inclusive Systems · WCAG 2.1 AA',
+    metric: '100% Admin Preference · Scaled to Files',
+    accent: '#bb213b',
     bg: '#faabab',
     pad: 20,
     ...halfCard,

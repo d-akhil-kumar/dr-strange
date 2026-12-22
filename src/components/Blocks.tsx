@@ -8,6 +8,18 @@ import './Blocks.css'
 
 const DESIGN_WIDTH = 1036
 
+const SURFACE_VAR_MAP: Record<string, string> = {
+  '#ffe9e9': 'var(--tint-rose-bg)',
+  '#ad2547': 'var(--tint-rose-border)',
+  '#e0ffea': 'var(--tint-green-bg)',
+  '#0e4e25': 'var(--tint-green-border)',
+  '#ffe3e3': 'var(--chip-rose-bg)',
+  '#d02550': 'var(--chip-rose-border)',
+  '#a0d5b1': 'var(--collage-green)',
+}
+
+const mapSurface = (c?: string) => (c ? (SURFACE_VAR_MAP[c.toLowerCase()] ?? c) : undefined)
+
 function List({ block, depth = 0 }: { block: ListBlock; depth?: number }) {
   const Tag = block.ordered ? 'ol' : 'ul'
   return (
@@ -16,7 +28,7 @@ function List({ block, depth = 0 }: { block: ListBlock; depth?: number }) {
         <li
           key={i}
           className={it.runs.length ? undefined : 'list__wrapper'}
-          style={it.gap ? { marginBottom: `calc(var(--line) * ${it.gap})` } : undefined}
+          style={it.gap ? { marginBottom: `calc(var(--line) * ${it.gap * 0.65})` } : undefined}
         >
           {it.runs.length > 0 && <RichText runs={it.runs} />}
           {it.children?.map((c, j) => <List key={j} block={c} depth={depth + 1} />)}
@@ -46,7 +58,7 @@ export function BlockView({ block }: { block: Block }) {
           style={{
             textAlign: block.align,
             fontWeight: block.weight,
-            marginBottom: block.gap ? `calc(var(--line) * ${block.gap})` : undefined,
+            marginBottom: block.gap ? `calc(var(--line) * ${block.gap * 0.65})` : undefined,
           }}
         >
           <RichText runs={block.runs} />
@@ -57,6 +69,8 @@ export function BlockView({ block }: { block: Block }) {
     case 'list':
       return <List block={block} />
     case 'image': {
+      const isZoomable = !block.href && !block.crop && !block.noZoom && block.w > 260
+      const isSquareIcon = block.w <= 200 && block.h <= 200 && Math.abs(block.w - block.h) <= 16
       const img = block.crop ? (
         <div className="media-crop" style={{ aspectRatio: `${block.w} / ${block.h}` }}>
           <img
@@ -74,7 +88,7 @@ export function BlockView({ block }: { block: Block }) {
         </div>
       ) : (
         <img
-          className={`media${block.href ? '' : ' zoomable'}`}
+          className={`media${isZoomable ? ' zoomable' : ''}`}
           src={block.src}
           alt={block.alt ?? ''}
           width={block.w}
@@ -84,13 +98,29 @@ export function BlockView({ block }: { block: Block }) {
         />
       )
       return (
-        <figure className={`media-wrap${block.outline ? ' media-wrap--outline' : ''}`} style={mediaStyle(block.w)}>
+        <figure
+          className={[
+            'media-wrap',
+            block.outline ? 'media-wrap--outline' : '',
+            isZoomable ? 'media-wrap--zoomable' : '',
+            block.whiteCanvas ? 'media-wrap--white-canvas' : '',
+            isSquareIcon ? 'media-wrap--icon' : '',
+          ]
+            .filter(Boolean)
+            .join(' ')}
+          style={mediaStyle(block.w)}
+        >
           {block.href ? (
             <SmartLink href={block.href} className="media-link" label={block.alt || 'Open project'}>
               {img}
             </SmartLink>
           ) : (
             img
+          )}
+          {isZoomable && (
+            <span className="media-wrap__hint" aria-hidden="true">
+              Click to expand
+            </span>
           )}
         </figure>
       )
@@ -99,8 +129,8 @@ export function BlockView({ block }: { block: Block }) {
       return (
         <div className="button-row">
           <SmartLink href={block.href} className={`cta cta--${block.variant}`}>
-            {block.label}
-            <span aria-hidden="true">{block.href.startsWith('/') ? '→' : '↗'}</span>
+            <span>{block.label}</span>
+            <span className="cta__arrow" aria-hidden="true">{block.href.startsWith('/') ? '→' : '↗'}</span>
           </SmartLink>
         </div>
       )
@@ -124,7 +154,11 @@ export function BlockView({ block }: { block: Block }) {
       return (
         <ul className="chips-row">
           {block.items.map((c, i) => (
-            <li key={i} className="chip-pill" style={{ background: c.bg, borderColor: c.color }}>
+            <li
+              key={i}
+              className="chip-pill"
+              style={{ background: mapSurface(c.bg), borderColor: mapSurface(c.color) }}
+            >
               <RichText runs={c.runs} />
             </li>
           ))}
@@ -141,48 +175,66 @@ export function BlockView({ block }: { block: Block }) {
     case 'video':
       return (
         <figure
-          className={`media-wrap${block.frame ? ' media-wrap--framed' : ''}`}
+          className={`media-wrap media-wrap--video${block.frame ? ' media-wrap--framed' : ''}`}
           style={{ ...mediaStyle(block.w), ...(block.frame ? { '--frame': block.frame } : {}) } as CSSProperties}
         >
           <LazyVideo src={block.src} w={block.w} h={block.h} label="Screen recording of the design" />
         </figure>
       )
-    case 'embed':
+    case 'embed': {
+      const figmaUrl = block.src.replace('embed.figma.com', 'www.figma.com').replace('&embed-host=share', '')
       return (
         <figure className="media-wrap embed" style={mediaStyle(block.w)}>
-          <iframe
-            src={block.src}
-            title={block.title}
-            loading="lazy"
-            allowFullScreen
-            style={{ aspectRatio: `${block.w} / ${block.h}` }}
-          />
-          <figcaption className="embed__caption">
-            <a href={block.src.replace('embed.figma.com', 'www.figma.com').replace('&embed-host=share', '')} target="_blank" rel="noreferrer">
-              Open prototype in Figma ↗
+          <div className="embed__bar">
+            <div className="embed__dots" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </div>
+            <span className="embed__label">Interactive Prototype</span>
+            <a className="embed__open" href={figmaUrl} target="_blank" rel="noreferrer">
+              Open in Figma ↗
             </a>
-          </figcaption>
+          </div>
+          <div className="embed__frame">
+            <iframe
+              src={block.src}
+              title={block.title}
+              loading="lazy"
+              allowFullScreen
+              style={{ aspectRatio: `${block.w} / ${block.h}` }}
+            />
+          </div>
         </figure>
       )
+    }
     case 'divider':
       return <hr className="divider" />
     case 'collage':
-      return <Collage items={block.items} w={block.w} h={block.h} bg={block.bg} />
+      return <Collage items={block.items} w={block.w} h={block.h} bg={mapSurface(block.bg)} />
     case 'tile':
       return (
-        <div className="tile">
-          <img src={block.src} alt="" width={block.icon} height={block.icon} loading="lazy" decoding="async" />
+        <div className={`tile${block.icons?.length ? ' tile--multi' : ''}`}>
+          {block.icons?.length ? (
+            <div className="tile__pair">
+              {block.icons.map((ic, idx) => (
+                <img key={idx} src={ic.src} alt={ic.alt ?? ''} loading="lazy" decoding="async" />
+              ))}
+            </div>
+          ) : (
+            <img src={block.src} alt="" width={block.icon} height={block.icon} loading="lazy" decoding="async" />
+          )}
         </div>
       )
     case 'callout':
       return (
         <aside
-          className={`callout${block.stacked ? ' callout--stacked' : ''}`}
+          className={`callout${block.stacked ? ' callout--stacked' : ''}${block.bg ? ' callout--tinted' : ''}`}
           style={
             {
               '--icon-gap': block.iconGap ? `${block.iconGap}px` : undefined,
-              background: block.bg,
-              borderColor: block.border,
+              background: mapSurface(block.bg),
+              borderColor: mapSurface(block.border),
             } as CSSProperties
           }
         >
@@ -207,6 +259,7 @@ export function BlockView({ block }: { block: Block }) {
     case 'columns': {
       const total = block.cols.reduce((s, c) => s + c.width, 0)
       const gapPct = (block.gap / DESIGN_WIDTH) * 100
+      const isCards = block.variant === 'cards'
       return (
         <div
           className={`cols${block.variant ? ` cols--${block.variant}` : ''}`}
@@ -214,14 +267,13 @@ export function BlockView({ block }: { block: Block }) {
             {
               '--cols': block.cols.length,
               '--gap': `${block.gap}px`,
-              columnGap: `min(${block.gap}px, ${gapPct.toFixed(2)}%)`,
-              // a row never grows beyond its design width (keeps mosaics flush and centred)
-              maxWidth: total + block.gap * (block.cols.length - 1),
+              columnGap: isCards ? '20px' : `min(${block.gap}px, ${gapPct.toFixed(2)}%)`,
+              maxWidth: isCards ? '100%' : total + block.gap * (block.cols.length - 1),
             } as CSSProperties
           }
         >
           {block.cols.map((c, i) => (
-            <div key={i} className="cols__col" style={{ flexGrow: c.width / total }}>
+            <div key={i} className="cols__col" style={isCards ? undefined : { flexGrow: c.width / total }}>
               {c.blocks.map((b, j) => (
                 <BlockView key={j} block={b} />
               ))}

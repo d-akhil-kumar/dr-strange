@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react'
 import './Lightbox.css'
 
 /**
- * Click/tap any `.zoomable` image to see it full-size. Mostly helps on phones,
- * where dense screenshots and tables are scaled far down.
+ * Click/tap any `.zoomable` image to inspect it full-size with glassmorphic backdrop.
  */
 export default function Lightbox() {
   const [img, setImg] = useState<{ src: string; alt: string } | null>(null)
@@ -34,9 +33,15 @@ export default function Lightbox() {
   if (!img) return null
   return (
     <div className="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image" onClick={() => setImg(null)}>
-      <button className="lightbox__close" aria-label="Close" onClick={() => setImg(null)}>
-        ×
-      </button>
+      <div className="lightbox__bar" onClick={e => e.stopPropagation()}>
+        <span className="lightbox__caption">{img.alt || 'Full-resolution preview'}</span>
+        <div className="lightbox__actions">
+          <span className="lightbox__esc">ESC</span>
+          <button type="button" className="lightbox__close" aria-label="Close" onClick={() => setImg(null)}>
+            ×
+          </button>
+        </div>
+      </div>
       <div className="lightbox__scroll">
         <img src={img.src} alt={img.alt} onClick={e => e.stopPropagation()} />
       </div>

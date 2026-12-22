@@ -1,49 +1,111 @@
 .lightbox {
   position: fixed;
   inset: 0;
-  z-index: 100;
-  background: rgba(21, 23, 26, 0.88);
+  z-index: 120;
+  background: rgba(15, 23, 42, 0.84);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   display: flex;
-  animation: lightbox-in 0.2s ease;
+  flex-direction: column;
+  animation: lightbox-in 0.24s var(--ease-out);
 }
+
+.lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  color: rgba(255, 255, 255, 0.86);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lightbox__caption {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lightbox__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.lightbox__esc {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.lightbox__close {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.2s ease,
+    transform 0.25s var(--ease-spring);
+}
+.lightbox__close:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: scale(1.08);
+}
+
 .lightbox__scroll {
   flex: 1;
   overflow: auto;
   display: flex;
-  padding: 56px 16px 24px;
+  padding: 28px 20px 36px;
   -webkit-overflow-scrolling: touch;
 }
 .lightbox__scroll img {
   margin: auto;
-  max-width: min(1600px, 100%);
+  max-width: min(1560px, 100%);
   height: auto;
   background: #fff;
+  border-radius: var(--radius-md);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
   cursor: zoom-out;
+  animation: lightbox-zoom 0.3s var(--ease-spring) both;
 }
-.lightbox__close {
-  position: absolute;
-  top: 10px;
-  right: 14px;
-  z-index: 1;
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
-  font-size: 26px;
-  line-height: 1;
-  cursor: pointer;
-}
-/* on phones show images at a readable size and let people pan */
+
 @media (max-width: 767px) {
+  .lightbox__esc {
+    display: none;
+  }
   .lightbox__scroll img {
     max-width: none;
     width: 900px;
   }
 }
+
 @keyframes lightbox-in {
   from {
     opacity: 0;
+  }
+}
+@keyframes lightbox-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }

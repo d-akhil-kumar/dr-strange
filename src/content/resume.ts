@@ -356,7 +356,7 @@ const resume: Block = {
     {
       type: "button",
       label: "Download PDF",
-      href: "https://drive.google.com/file/d/14fWzyq_QjuE2u2T6XQ_fCzOMONDiH3Sk/view?usp=sharing",
+      href: "https://drive.google.com/file/d/1hHFf8A6UYDPRyrn_SiWzPpI7z9tz85mh/view?usp=sharing",
       variant: "outline",
     },
   ],

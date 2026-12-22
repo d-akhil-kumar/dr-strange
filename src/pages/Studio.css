@@ -1,59 +1,138 @@
 .studio-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 87px 56px;
-  align-items: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
 }
 
 .studio-card {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-xs);
   color: var(--ink);
   text-decoration: none;
+  transition:
+    transform 0.38s var(--ease-spring),
+    box-shadow 0.38s var(--ease-out),
+    border-color 0.25s ease;
 }
-.studio-card--small {
-  width: 71%;
-}
-
-.studio-card__art {
-  overflow: visible;
-}
-.studio-card__art .collage__item:last-child {
-  transform-origin: 50% 60%;
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .studio-card:hover .collage__item:last-child,
-  .studio-card:focus-visible .collage__item:last-child {
-    transform: rotate(-2deg) scale(1.02);
-  }
-  .studio-card--small:hover .collage__item {
-    transform: translate(var(--dx), var(--dy));
-  }
+.studio-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--hairline-strong);
 }
 
-.studio-card__text {
+/* Uniform 1+2 Bento preview stage across all 3 cards */
+.studio-card__stage {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 6px;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+}
+
+.studio-card__thumb {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  border: 1px solid var(--hairline);
+}
+.studio-card__thumb--main {
+  grid-row: 1 / -1;
+}
+.studio-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-spring);
+}
+.studio-card:hover .studio-card__thumb img {
+  transform: scale(1.05);
+}
+
+/* Card content body */
+.studio-card__body {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  font-size: 14px;
-  line-height: 20px;
-}
-.studio-card__title {
-  font-weight: 600;
-}
-.studio-card__meta {
-  font-weight: 500;
-  color: #4a5563;
+  gap: 10px;
+  padding: 18px 8px 8px;
 }
 
-@media (max-width: 767px) {
+.studio-card__top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.studio-card__cat {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--cta-ink);
+  letter-spacing: -0.01em;
+}
+.studio-card__count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.studio-card__title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.studio-card__desc {
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+}
+
+.studio-card__link {
+  margin-top: auto;
+  padding-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.studio-card__arrow {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-spring);
+}
+.studio-card:hover .studio-card__arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 1023px) {
+  .studio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
   .studio-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 56px;
-  }
-  .studio-card--small {
-    width: 100%;
-    max-width: 420px;
+    gap: 20px;
   }
 }
