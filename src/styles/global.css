@@ -1,31 +1,139 @@
 /* ------------------------------------------------------------------
-   Design tokens — values sampled from the published Figma site
+   Design tokens — Modern editorial & systems aesthetic (Light + Dark)
    ------------------------------------------------------------------ */
 :root {
-  --ink: #15171a;
-  --muted: #8a97a8;
-  --rule: #b8bfca;
-  --hairline: #d5dae0;
-  --surface: #ffffff;
+  --ink: #0f172a;
+  --ink-secondary: #334155;
+  --muted: #64748b;
+  --inverse-ink: #ffffff;
+  --rule: rgba(15, 23, 42, 0.12);
+  --hairline: rgba(15, 23, 42, 0.08);
+  --hairline-strong: rgba(15, 23, 42, 0.14);
+  --surface: #fafbfc;
+  --card: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --glass-bg: rgba(250, 251, 252, 0.82);
+  --glass-card: rgba(255, 255, 255, 0.9);
   --next-link: #d26c6c;
   --cta-ink: #0b6622;
+  --cta-ink-hover: #0e4e25;
+  --cta-on-filled: #ffffff;
 
   --green: #a0d5b1;
+  --green-soft: #ecfdf3;
   --green-ink: #0e4e25;
   --yellow: #ffde85;
   --yellow-ink: #7a5200;
   --pink: #faabab;
   --pink-ink: #bb213b;
 
-  --font: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  /* Semantic rich-text & callout accents (theme-adaptive) */
+  --accent-green: #15792e;
+  --accent-green-deep: #0e4e25;
+  --accent-green-mid: #418155;
+  --accent-amber: #b27600;
+  --accent-amber-bright: #d97706;
+  --accent-rose: #bb213b;
+  --accent-rose-bright: #e11d48;
+  --accent-blue: #1856ad;
 
-  --content: 1036px;
-  --narrow: 650px;
-  --gutter: 24px;
-  --section-gap: 100px;
-  --line: 25px;
+  --tint-rose-bg: #ffe9e9;
+  --tint-rose-border: #ad2547;
+  --tint-green-bg: #e0ffea;
+  --tint-green-border: #0e4e25;
+  --chip-rose-bg: #ffe3e3;
+  --chip-rose-border: #d02550;
+  --collage-green: #a0d5b1;
+
+  /* Project cards */
+  --card-green-bg: #a0d5b1;
+  --card-yellow-bg: #ffde85;
+  --card-pink-bg: #faabab;
+  --card-green-accent: #0e4e25;
+  --card-yellow-accent: #8a5a00;
+  --card-pink-accent: #bb213b;
+
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --content: 1080px;
+  --narrow: 720px;
+  --gutter: 28px;
+  --section-gap: 88px;
+  --line: 27px;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 2px 6px rgba(15, 23, 42, 0.04), 0 12px 32px -6px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 4px 12px rgba(15, 23, 42, 0.05), 0 24px 48px -12px rgba(15, 23, 42, 0.12);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 
   color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --ink: #f1f5f9;
+  --ink-secondary: #cbd5e1;
+  --muted: #94a3b8;
+  --inverse-ink: #0b0f17;
+  --rule: rgba(226, 232, 240, 0.14);
+  --hairline: rgba(226, 232, 240, 0.1);
+  --hairline-strong: rgba(226, 232, 240, 0.18);
+  --surface: #0b0f17;
+  --card: #121824;
+  --surface-subtle: #1a2233;
+  --glass-bg: rgba(11, 15, 23, 0.84);
+  --glass-card: rgba(18, 24, 36, 0.92);
+  --next-link: #fb7185;
+  --cta-ink: #4ade80;
+  --cta-ink-hover: #22c55e;
+  --cta-on-filled: #052e16;
+
+  --green: #4ade80;
+  --green-soft: rgba(34, 197, 94, 0.14);
+  --green-ink: #4ade80;
+  --yellow: #fbbf24;
+  --yellow-ink: #fcd34d;
+  --pink: #fb7185;
+  --pink-ink: #fda4af;
+
+  --accent-green: #4ade80;
+  --accent-green-deep: #4ade80;
+  --accent-green-mid: #6ee7b7;
+  --accent-amber: #fbbf24;
+  --accent-amber-bright: #fbbf24;
+  --accent-rose: #fb7185;
+  --accent-rose-bright: #fb7185;
+  --accent-blue: #60a5fa;
+
+  --tint-rose-bg: rgba(244, 63, 94, 0.11);
+  --tint-rose-border: rgba(251, 113, 133, 0.48);
+  --tint-green-bg: rgba(34, 197, 94, 0.11);
+  --tint-green-border: rgba(74, 222, 128, 0.48);
+  --chip-rose-bg: rgba(244, 63, 94, 0.16);
+  --chip-rose-border: rgba(251, 113, 133, 0.52);
+  --collage-green: #122b20;
+
+  --card-green-bg: linear-gradient(155deg, #112d21 0%, #111c1a 100%);
+  --card-yellow-bg: linear-gradient(155deg, #2b210e 0%, #1b1710 100%);
+  --card-pink-bg: linear-gradient(155deg, #2d141d 0%, #1c1319 100%);
+  --card-green-accent: #6ee7b7;
+  --card-yellow-accent: #fcd34d;
+  --card-pink-accent: #fda4af;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.62);
+
+  color-scheme: dark;
 }
 
 *,
@@ -45,11 +153,18 @@ body {
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font);
-  font-size: 14px;
+  font-size: 15.5px;
   line-height: var(--line);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  transition: background-color 0.28s ease, color 0.28s ease;
+}
+
+::selection {
+  background: rgba(34, 197, 94, 0.24);
+  color: var(--ink);
 }
 
 img,
@@ -63,7 +178,11 @@ h1,
 h2,
 h3,
 h4,
-h5,
+h5 {
+  margin: 0;
+  font-family: var(--font-display);
+}
+
 p,
 ul,
 ol {
@@ -81,21 +200,24 @@ button {
 :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 .skip-link {
   position: fixed;
   top: 12px;
   left: 50%;
-  transform: translate(-50%, -200%);
+  transform: translate(-50%, -220%);
   background: var(--ink);
-  color: #fff;
-  padding: 10px 16px;
-  border-radius: 10px;
-  z-index: 100;
+  color: var(--inverse-ink);
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 200;
   text-decoration: none;
-  transition: transform 0.2s ease;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.25s var(--ease-out);
 }
 .skip-link:focus {
   transform: translate(-50%, 0);
@@ -124,33 +246,59 @@ button {
 }
 
 /* ------------------------------------------------------------------
-   Reveal-on-scroll (mirrors the Figma site's entrance animations)
+   Route transitions & reveal-on-scroll
    ------------------------------------------------------------------ */
+.route-transition {
+  animation: page-enter 0.45s var(--ease-out) both;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 [data-reveal] {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(22px) scale(0.992);
   transition:
-    opacity 0.7s ease,
-    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 0.72s var(--ease-out) var(--reveal-delay, 0ms),
+    transform 0.72s var(--ease-spring) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
 }
 [data-reveal].is-visible {
   opacity: 1;
   transform: none;
+  will-change: auto;
 }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .route-transition {
+    animation: none;
   }
   [data-reveal] {
     opacity: 1;
     transform: none;
     transition: none;
+    will-change: auto;
   }
 }
 
 @media (max-width: 767px) {
   :root {
-    --gutter: 16px;
-    --section-gap: 64px;
+    --gutter: 18px;
+    --section-gap: 56px;
+  }
+  body {
+    font-size: 15px;
+    line-height: 25px;
   }
 }

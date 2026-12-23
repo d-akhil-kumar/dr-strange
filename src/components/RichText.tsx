@@ -1,6 +1,25 @@
 import { Fragment } from 'react'
 import type { Run } from '../content/types'
 
+const COLOR_VAR_MAP: Record<string, string> = {
+  '#15792e': 'var(--accent-green)',
+  '#0e4e25': 'var(--accent-green-deep)',
+  '#418155': 'var(--accent-green-mid)',
+  '#b27600': 'var(--accent-amber)',
+  '#ffaa00': 'var(--accent-amber-bright)',
+  '#bb213b': 'var(--accent-rose)',
+  '#ad2547': 'var(--accent-rose)',
+  '#f54765': 'var(--accent-rose-bright)',
+  '#1856ad': 'var(--accent-blue)',
+  '#586678': 'var(--muted)',
+  '#37414b': 'var(--ink-secondary)',
+}
+
+function resolveColor(c?: string) {
+  if (!c) return undefined
+  return COLOR_VAR_MAP[c.toLowerCase()] ?? c
+}
+
 /** Renders a list of styled runs; `\n` becomes a line break. */
 export default function RichText({ runs }: { runs: Run[] }) {
   return (
@@ -14,7 +33,8 @@ export default function RichText({ runs }: { runs: Run[] }) {
             {l}
           </Fragment>
         ))
-        const style = r.c ? { color: r.c } : undefined
+        const color = resolveColor(r.c)
+        const style = color ? { color } : undefined
         if (r.u) node = <u>{node}</u>
         if (r.i) node = <em>{node}</em>
         if (r.b) node = <strong>{node}</strong>

@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import useDocumentTitle from '../components/useDocumentTitle'
+import useReveal from '../components/useReveal'
 import './About.css'
 
 interface Milestone {
@@ -70,7 +71,7 @@ const worked: { team: string; items: string[] }[] = [
   { team: '@ Prism Central', items: ['Backup and Restore', 'Prism Central DR', 'SMSP Application DR', 'Scale-out'] },
 ]
 
-const skills = ['UX Design', 'UX Research', 'Visual Design', 'Interaction Design', 'Strategy', 'Leadership', 'AI Literate/AI Awareness']
+const skills = ['UX Design', 'UX Research', 'Visual Design', 'Interaction Design', 'Strategy', 'Leadership', 'AI Literate / AI Awareness']
 
 const process = [
   { title: 'Discovery', body: 'I start with researching the what and asking lots of whys, at product, customer, strategic and experience levels' },
@@ -110,7 +111,7 @@ function Timeline({ items, label }: { items: Milestone[]; label: string }) {
 function SectionHead({ icon, children }: { icon: string; children: ReactNode }) {
   return (
     <h2 className="about__head">
-      <img src={icon} alt="" width={60} height={60} loading="lazy" />
+      <img className="about__memoji" src={icon} alt="" width={58} height={58} loading="lazy" />
       <span>{children}</span>
     </h2>
   )
@@ -118,28 +119,34 @@ function SectionHead({ icon, children }: { icon: string; children: ReactNode }) 
 
 export default function About() {
   useDocumentTitle('About Me')
+  useReveal('about')
   return (
     <div className="about-page container">
       <section className="about__hello">
-        <img src="/assets/img/7cb140b633.webp" alt="Abhilash's memoji waving hello" width={110} height={110} />
+        <img
+          className="about__hero-memoji"
+          src="/assets/img/7cb140b633.webp"
+          alt="Abhilash's memoji waving hello"
+          width={116}
+          height={116}
+        />
         <h1 className="h h--1">Hi I’m Abhilash!</h1>
         <Timeline items={life} label="Career so far" />
         <p className="about__summary">
-          Overall I have an professional experience of ~7 years,
-          <br /> and design experience of ~5 years
+          Overall I have a professional experience of <b>~7 years</b>, and design experience of <b>~5 years</b>.
         </p>
       </section>
 
       <hr className="divider" />
 
-      <section className="about__section">
+      <section className="about__section" data-reveal="">
         <SectionHead icon="/assets/img/07a79fefe1.webp">My Design journey so far...</SectionHead>
         <Timeline items={design} label="Design journey" />
       </section>
 
       <hr className="divider" />
 
-      <section className="about__section">
+      <section className="about__section" data-reveal="">
         <SectionHead icon="/assets/img/dfca3311e9.webp">Over at Nutanix, I have worked in...</SectionHead>
         <div className="about__teams">
           {worked.map(w => (
@@ -157,26 +164,44 @@ export default function About() {
 
       <hr className="divider" />
 
-      <section className="about__section">
+      <section className="about__section" data-reveal="">
         <SectionHead icon="/assets/img/3a4d3f37aa.webp">Apart from this...</SectionHead>
-        <div className="about__narrow">
+        <div className="about__card-narrow">
           <h3>@ Nutanix I have...</h3>
           <ul className="about__bullets">
             <li>
-              <b>Mentored</b> Interns and Juniors designers
+              <b>Mentored</b> Interns and Junior designers
             </li>
             <li>
               Conducted <b>Nutanix 101 Sessions</b> for new hires
             </li>
             <li>
-              Created my <b>own version of Nutanix Bible</b>
+              Created my own version of{' '}
+              <span className="about__tip" tabIndex={0} aria-describedby="nutanix-bible-tip">
+                <b className="about__tip-trigger">Nutanix Bible</b>
+                <span id="nutanix-bible-tip" role="tooltip" className="about__popover">
+                  <span className="about__popover-eyebrow">What is the Nutanix Bible?</span>
+                  <span className="about__popover-text">
+                    The definitive technical reference to Nutanix’s cloud architecture (AOS, AHV, Prism &amp; Flow). I
+                    distilled it into a crisp, visual guide so UX peers could ramp up fast on complex infrastructure.
+                  </span>
+                </span>
+              </span>
             </li>
             <li>
               Participated in <b>hiring</b> and <b>led design sprints</b>
             </li>
             <li>
-              Collaborated with other designers to make
-              <br /> animated <b>Nutanix Experience Vision Video</b>
+              Collaborated with other designers to make an animated{' '}
+              <a
+                href="https://www.youtube.com/watch?v=GonTMHsqplQ&t=14s"
+                target="_blank"
+                rel="noreferrer"
+                className="about__video-link"
+              >
+                <span>Nutanix Experience Vision Video</span>
+                <span className="about__video-icon" aria-hidden="true">↗</span>
+              </a>
             </li>
           </ul>
         </div>
@@ -184,11 +209,11 @@ export default function About() {
 
       <hr className="divider" />
 
-      <section className="about__section">
+      <section className="about__section" data-reveal="">
         <SectionHead icon="/assets/img/3e84a20e95.webp">Skills Showcased</SectionHead>
-        <ul className="about__grid about__grid--skills">
+        <ul className="about__skills">
           {skills.map(s => (
-            <li key={s}>
+            <li key={s} className="about__skill-pill">
               <span className="about__dot" aria-hidden="true" />
               {s}
             </li>
@@ -198,34 +223,36 @@ export default function About() {
 
       <hr className="divider" />
 
-      <section className="about__section">
+      <section className="about__section" data-reveal="">
         <SectionHead icon="/assets/img/f8c3609d61.webp">Career highlights along the way...</SectionHead>
-        <ul className="about__bullets about__bullets--wide">
-          <li>
-            <b>Won</b> Nutanix Hackathon <b>thrice</b> (<i>once as an intern, first intern to do so</i>)
-          </li>
-          <li>
-            Recognised for <b>technical</b> and <b>design expertise</b> to <b>lead projects</b> end to end
-          </li>
-          <li>
-            Over <b>50 plus excellence awards</b> across leadership, ownership, customer delight
-          </li>
-        </ul>
+        <div className="about__card-wide">
+          <ul className="about__bullets">
+            <li>
+              <b>Won</b> Nutanix Hackathon <b>thrice</b> (<i>once as an intern, first intern to do so</i>)
+            </li>
+            <li>
+              Recognised for <b>technical</b> and <b>design expertise</b> to <b>lead projects</b> end to end
+            </li>
+            <li>
+              Over <b>50 plus excellence awards</b> across leadership, ownership, customer delight
+            </li>
+          </ul>
+        </div>
       </section>
 
       <hr className="divider" />
 
-      <section className="about__section">
+      <section className="about__section" data-reveal="">
         <SectionHead icon="/assets/img/629a99c292.webp">Process I follow</SectionHead>
-        <ul className="about__grid about__grid--process">
-          {process.map(p => (
-            <li key={p.title}>
-              <span className="about__dot" aria-hidden="true" />
+        <ol className="about__process">
+          {process.map((p, idx) => (
+            <li key={p.title} className="about__process-card">
+              <span className="about__process-num">{String(idx + 1).padStart(2, '0')}</span>
               <b>{p.title}</b>
               <span>{p.body}</span>
             </li>
           ))}
-        </ul>
+        </ol>
         <p className="about__closing">...Above all, being flexible and adapting along the way</p>
       </section>
     </div>

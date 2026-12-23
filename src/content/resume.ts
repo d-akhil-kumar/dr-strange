@@ -21,7 +21,7 @@ const resume: Block = {
           cols: [
             { width: 214, blocks: [{type: "text", runs: [{t: "abhilashkumar24@gmail.com"}], weight: 500}] },
             { width: 111, blocks: [{type: "text", runs: [{t: "+91 7837042682"}], weight: 500}] },
-            { width: 62, blocks: [{type: "text", runs: [{t: "Linkedin"}], weight: 500}] },
+            { width: 62, blocks: [{type: "text", runs: [{t: "LinkedIn"}], weight: 500}] },
             { width: 73, blocks: [{type: "text", runs: [{t: "Instagram"}], weight: 500}] },
           ],
         },
@@ -356,7 +356,7 @@ const resume: Block = {
     {
       type: "button",
       label: "Download PDF",
-      href: "https://drive.google.com/file/d/14fWzyq_QjuE2u2T6XQ_fCzOMONDiH3Sk/view?usp=sharing",
+      href: "https://drive.google.com/file/d/1hHFf8A6UYDPRyrn_SiWzPpI7z9tz85mh/view?usp=sharing",
       variant: "outline",
     },
   ],
