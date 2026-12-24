@@ -41,6 +41,24 @@ export interface CollageItem {
   crop?: { x: number; y: number; w: number; h: number }
 }
 
+export interface StickyNote {
+  title?: string
+  body?: string
+  bullets?: string[]
+}
+
+export interface CarouselSlide {
+  src: string
+  alt: string
+  w: number
+  h: number
+  badge: string
+  badgeTone: 'ok' | 'warning' | 'critical'
+  stepLabel: string
+  title: string
+  description: string
+}
+
 export type Block =
   | { type: 'heading'; level: 1 | 2 | 3 | 4 | 5; runs: Run[]; align?: 'center' }
   | { type: 'text'; runs: Run[]; align?: 'center'; gap?: number; size?: 'xs' | 'md' | 'lg'; weight?: 300 | 500 }
@@ -88,6 +106,8 @@ export type Block =
   | { type: 'tile'; src: string; size: number; icon: number; icons?: { src: string; alt?: string }[] }
   | { type: 'columns'; cols: { width: number; blocks: Block[] }[]; gap: number; variant?: 'cards' | 'meta' | 'split' }
   | { type: 'stack'; gap: number; blocks: Block[]; align?: 'center' }
+  | { type: 'stickies'; eyebrow: string; tone?: 'lavender' | 'yellow' | 'mint'; items: StickyNote[] }
+  | { type: 'carousel'; eyebrow?: string; title?: string; layout?: 'side' | 'wide'; slides: CarouselSlide[] }
 
 export interface CaseStudy {
   slug: string

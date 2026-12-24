@@ -4,7 +4,7 @@ const study: CaseStudy = {
   slug: 'flow-deployment',
   name: 'Nutanix Flow Deployment',
   accent: '#ffaa00',
-  next: 'accessible-move',
+  next: 'cluster-fault-tolerance',
   title: [
     { t: 'From ', b: 1 },
     { t: 'Powerful', b: 1, c: '#ffaa00' },
@@ -225,15 +225,27 @@ const study: CaseStudy = {
             },
           ],
         },
-        { type: 'heading', level: 3, runs: [{ t: 'Four Takeaways From the Competitive Landscape', b: 1 }] },
         {
-          type: 'list',
-          ordered: true,
+          type: 'stickies',
+          eyebrow: 'Four takeaways from the competitive landscape',
+          tone: 'lavender',
           items: [
-            { runs: [{ t: 'Competitors unbundle by design: ', b: 1 }, { t: 'NSX and Calico let teams turn on security without reserving resources for the entire SDN stack, providing external validation for modular capabilities.' }] },
-            { runs: [{ t: 'High Availability is a sales headline: ', b: 1 }, { t: 'NSX Manager’s multi-node clustering sits front-and-center as proof of enterprise readiness. Ours was invisible.' }] },
-            { runs: [{ t: 'Named tiers dominate sales motions: ', b: 1 }, { t: 'Both sell in named editions, an instinct we set aside for UX clarity that later resurfaced independently from Sales & SEs.' }] },
-            { runs: [{ t: 'Live post-deploy visibility beats one-time estimates: ', b: 1 }, { t: 'Calico Enterprise surfaces ongoing usage after deployment, inspiring our Day-2 dynamic visibility work.' }] },
+            {
+              title: 'Unbundle by design',
+              body: 'NSX and Calico let teams turn on security without reserving resources for the entire SDN stack, validating modular capabilities.',
+            },
+            {
+              title: 'HA is a sales headline',
+              body: 'NSX Manager’s multi-node clustering sits front and center as proof of enterprise readiness. Ours was invisible.',
+            },
+            {
+              title: 'Named tiers drive sales',
+              body: 'Both sell in named editions, an instinct we set aside for UX clarity that later resurfaced from Sales & SEs.',
+            },
+            {
+              title: 'Live usage beats estimates',
+              body: 'Calico Enterprise surfaces ongoing usage after deployment, inspiring our Day-2 dynamic visibility work.',
+            },
           ],
         },
         { type: 'heading', level: 3, runs: [{ t: 'The Root Cause: Stuck in a Permanent Pilot', b: 1 }] },

@@ -262,13 +262,26 @@ const study: CaseStudy = {
           ],
         },
         {
-          type: 'list',
-          ordered: true,
+          type: 'stickies',
+          eyebrow: 'Four questions admins needed answered before clicking start',
+          tone: 'mint',
           items: [
-            { runs: [{ t: 'Is my cluster ready? ', b: 1 }, { t: 'No upfront eligibility gate; incompatibilities surfaced mid-conversion.' }] },
-            { runs: [{ t: 'What happens first? ', b: 1 }, { t: 'No control over sequence; everything ran in one opaque pass.' }] },
-            { runs: [{ t: 'What if a step fails? ', b: 1 }, { t: 'A spinner for 4+ hours, ending in either success or a panic-driven support ticket.' }] },
-            { runs: [{ t: 'Can I get back? ', b: 1 }, { t: 'No rollback. Clicking start felt like jumping out of a plane without checking the parachute.' }] },
+            {
+              title: 'Is my cluster ready?',
+              body: 'No upfront eligibility gate; incompatibilities surfaced mid-conversion.',
+            },
+            {
+              title: 'What happens first?',
+              body: 'No control over sequence; everything ran in one opaque pass.',
+            },
+            {
+              title: 'What if a step fails?',
+              body: 'A spinner for 4+ hours, ending in either success or a panic-driven support ticket.',
+            },
+            {
+              title: 'Can I get back?',
+              body: 'No rollback. Clicking start felt like jumping out of a plane without checking the parachute.',
+            },
           ],
         },
         {

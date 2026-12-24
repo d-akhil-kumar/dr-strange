@@ -474,6 +474,14 @@ video.media {
   object-fit: contain;
   border-radius: var(--radius-sm);
 }
+.cols--cards .cols__col:only-child > .media-wrap .media {
+  max-width: 920px;
+}
+.cols--cards .cols__col:only-child > .media-wrap--white-canvas {
+  background: #ffffff !important;
+  padding: 20px;
+  border: 1px solid var(--hairline) !important;
+}
 .cols--cards .cols__col > .media-wrap--icon {
   width: 112px !important;
   height: 112px;

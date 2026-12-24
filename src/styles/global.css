@@ -41,6 +41,8 @@
   --tint-rose-border: #ad2547;
   --tint-green-bg: #e0ffea;
   --tint-green-border: #0e4e25;
+  --tint-blue-bg: #eef5ff;
+  --tint-blue-border: #1856ad;
   --chip-rose-bg: #ffe3e3;
   --chip-rose-border: #d02550;
   --collage-green: #a0d5b1;
@@ -48,9 +50,11 @@
   /* Project cards */
   --card-green-bg: #a0d5b1;
   --card-yellow-bg: #ffde85;
+  --card-blue-bg: #b8d8ff;
   --card-pink-bg: #faabab;
   --card-green-accent: #0e4e25;
   --card-yellow-accent: #8a5a00;
+  --card-blue-accent: #1856ad;
   --card-pink-accent: #bb213b;
 
   --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
@@ -117,15 +121,19 @@
   --tint-rose-border: rgba(251, 113, 133, 0.48);
   --tint-green-bg: rgba(34, 197, 94, 0.11);
   --tint-green-border: rgba(74, 222, 128, 0.48);
+  --tint-blue-bg: rgba(59, 130, 246, 0.11);
+  --tint-blue-border: rgba(96, 165, 250, 0.48);
   --chip-rose-bg: rgba(244, 63, 94, 0.16);
   --chip-rose-border: rgba(251, 113, 133, 0.52);
   --collage-green: #122b20;
 
   --card-green-bg: linear-gradient(155deg, #112d21 0%, #111c1a 100%);
   --card-yellow-bg: linear-gradient(155deg, #2b210e 0%, #1b1710 100%);
+  --card-blue-bg: linear-gradient(155deg, #102442 0%, #111827 100%);
   --card-pink-bg: linear-gradient(155deg, #2d141d 0%, #1c1319 100%);
   --card-green-accent: #6ee7b7;
   --card-yellow-accent: #fcd34d;
+  --card-blue-accent: #93c5fd;
   --card-pink-accent: #fda4af;
 
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.32);
