@@ -4,6 +4,8 @@ import RichText from './RichText'
 import Collage from './Collage'
 import LazyVideo from './LazyVideo'
 import SmartLink from './SmartLink'
+import StickyBoard from './StickyBoard'
+import StateCarousel from './StateCarousel'
 import './Blocks.css'
 
 const DESIGN_WIDTH = 1036
@@ -13,6 +15,8 @@ const SURFACE_VAR_MAP: Record<string, string> = {
   '#ad2547': 'var(--tint-rose-border)',
   '#e0ffea': 'var(--tint-green-bg)',
   '#0e4e25': 'var(--tint-green-border)',
+  '#eef5ff': 'var(--tint-blue-bg)',
+  '#1856ad': 'var(--tint-blue-border)',
   '#ffe3e3': 'var(--chip-rose-bg)',
   '#d02550': 'var(--chip-rose-border)',
   '#a0d5b1': 'var(--collage-green)',
@@ -292,6 +296,18 @@ export function BlockView({ block }: { block: Block }) {
             <BlockView key={i} block={b} />
           ))}
         </div>
+      )
+    case 'stickies':
+      return <StickyBoard eyebrow={block.eyebrow} tone={block.tone} items={block.items} />
+    case 'carousel':
+      return (
+        <StateCarousel
+          eyebrow={block.eyebrow}
+          title={block.title}
+          layout={block.layout}
+          hideCopy={block.hideCopy}
+          slides={block.slides}
+        />
       )
   }
 }

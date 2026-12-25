@@ -10,6 +10,7 @@ import './CaseStudyPage.css'
 
 const NEXT_COLOR: Record<string, string> = {
   'flow-deployment': '#c78200',
+  'cluster-fault-tolerance': '#1856ad',
   'accessible-move': '#d23b56',
   'move-in-place': '#15792e',
   'move-in-place-quick-version': '#15792e',

@@ -5,6 +5,7 @@ import branding from './branding'
 import moveInPlaceQuick from './v2/moveInPlaceQuickV2'
 import moveInPlaceFull from './v2/moveInPlaceFullV2'
 import flowDeployment from './v2/flowDeploymentV2'
+import clusterFaultTolerance from './v2/clusterFaultToleranceV2'
 import accessibleMove from './v2/accessibleMoveV2'
 
 export const caseStudies: Record<string, CaseStudy> = {
@@ -12,6 +13,7 @@ export const caseStudies: Record<string, CaseStudy> = {
   [moveInPlaceFull.slug]: moveInPlaceFull,
   'move-in-place': moveInPlaceFull,
   [flowDeployment.slug]: flowDeployment,
+  [clusterFaultTolerance.slug]: clusterFaultTolerance,
   [accessibleMove.slug]: accessibleMove,
 }
 
@@ -86,12 +88,13 @@ export const projects: ProjectCard[] = [
   },
   {
     slug: flowDeployment.slug,
+    wide: true,
     tag: 'SDN & Resiliency · Nutanix Flow',
     metric: '+19% Deployments · 81% Completion',
     accent: '#8a5a00',
     bg: '#ffde85',
-    pad: 20,
-    ...halfCard,
+    pad: 30,
+    ...wideCard,
     title: [
       { t: 'From ' },
       { t: 'Powerful', c: '#b27600' },
@@ -100,16 +103,40 @@ export const projects: ProjectCard[] = [
       { t: ': Redesigning Nutanix Flow\u2019s deployment and management experience\n' },
       { t: 'to unlock adoption', c: '#b27600' },
     ],
+    art: place(wideCard, [
+      { src: '/assets/img/f85a057bc1.webp', alt: 'Multi-cluster configuration', box: [220, 146, 634, 396], radius: 6, shadow: `4px 6px 20px ${SOFT}` },
+      { src: '/assets/img/02ff7ab41a.webp', alt: 'Capabilities and scale selection', box: [42, 192, 232, 483], radius: 6, shadow: `6px 8px 24px ${POP}` },
+      { src: '/assets/img/8900110742.webp', alt: 'Resource consumption summary', box: [564, 336, 428, 183], radius: 6, shadow: `-4px 8px 24px ${POP}` },
+    ]),
+  },
+  {
+    slug: clusterFaultTolerance.slug,
+    tag: 'Cluster Resiliency · Prism Central',
+    metric: 'Hybrid 1N/2D · Validated With 8 Admins',
+    accent: '#1856ad',
+    bg: '#b8d8ff',
+    pad: 20,
+    ...halfCard,
+    title: [
+      { t: 'Designing a ' },
+      { t: 'Widget That Looks Simple', c: '#1856ad' },
+      { t: '\nYet ' },
+      { t: 'Speaks Volumes', c: '#1856ad' },
+    ],
     art: place(halfCard, [
-      { src: '/assets/img/02ff7ab41a.webp', alt: 'Capabilities and scale selection', box: [20, 91, 241, 503], shadow: `4px 4px 20px ${POP}` },
-      { src: '/assets/img/8900110742.webp', alt: 'Resource consumption summary', box: [181, 157, 315, 135] },
       {
-        src: '/assets/img/f85a057bc1.webp',
-        alt: 'Multi-cluster configuration',
-        box: [181, 322, 262, 152],
-        radius: 4,
-        shadow: `4px 4px 20px ${POP}`,
-        crop: { x: -66.03, y: -32.24, w: 231.68, h: 249.34 },
+        src: '/assets/img/cluster-health/card-cft-details.webp',
+        alt: 'Cluster Fault Tolerance component details modal',
+        box: [164, 114, 334, 231],
+        radius: 6,
+        shadow: `4px 6px 20px ${SOFT}`,
+      },
+      {
+        src: '/assets/img/cluster-health/card-ok-1n2d.webp',
+        alt: 'Cluster Fault Tolerance OK state widget with upfront Configured FT: 1N/2D',
+        box: [24, 238, 244, 234],
+        radius: 8,
+        shadow: `4px 8px 22px ${POP}`,
       },
     ]),
   },
