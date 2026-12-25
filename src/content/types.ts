@@ -53,7 +53,7 @@ export interface CarouselSlide {
   w: number
   h: number
   badge: string
-  badgeTone: 'ok' | 'warning' | 'critical'
+  badgeTone: 'ok' | 'warning' | 'critical' | 'info'
   stepLabel: string
   title: string
   description: string
@@ -107,7 +107,7 @@ export type Block =
   | { type: 'columns'; cols: { width: number; blocks: Block[] }[]; gap: number; variant?: 'cards' | 'meta' | 'split' }
   | { type: 'stack'; gap: number; blocks: Block[]; align?: 'center' }
   | { type: 'stickies'; eyebrow: string; tone?: 'lavender' | 'yellow' | 'mint'; items: StickyNote[] }
-  | { type: 'carousel'; eyebrow?: string; title?: string; layout?: 'side' | 'wide'; slides: CarouselSlide[] }
+  | { type: 'carousel'; eyebrow?: string; title?: string; layout?: 'side' | 'wide'; hideCopy?: boolean; slides: CarouselSlide[] }
 
 export interface CaseStudy {
   slug: string

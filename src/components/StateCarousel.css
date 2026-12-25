@@ -135,26 +135,34 @@
   filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.14));
 }
 
-/* 'wide' layout: full-width white canvas diagram on top, crisp narrative + controls below */
+/* 'wide' layout: full-width slide on top, narrative + controls below */
+.state-carousel--wide .state-carousel__top {
+  padding: 9px 16px;
+}
+
 .state-carousel--wide .state-carousel__stage {
   grid-template-columns: 1fr;
-  gap: 22px;
-  padding: 24px 28px 26px;
+  gap: 20px;
+  padding: 20px 24px 22px;
 }
 
 .state-carousel--wide .state-carousel__frame {
   background: #ffffff !important;
-  padding: 20px;
+  padding: 0;
   border: 1px solid var(--hairline);
+  overflow: hidden;
 }
 
 .state-carousel--wide .state-carousel__media-box {
-  max-width: 820px;
+  width: 100%;
+  max-width: 100%;
 }
 
 .state-carousel--wide .state-carousel__img {
+  width: 100%;
+  height: 100%;
   filter: none;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
 }
 
 .state-carousel--wide .state-carousel__info {
@@ -171,6 +179,71 @@
 .state-carousel--wide .state-carousel__footer {
   align-items: flex-end;
   flex-shrink: 0;
+}
+
+/* Minimal mode (no footer, no copy, no counter; header-pinned icon controls + full-size image) */
+.state-carousel--minimal .state-carousel__top {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.state-carousel--minimal .state-carousel__top-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.state-carousel__header-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.state-carousel--minimal .state-carousel__stage {
+  padding: 0;
+  gap: 0;
+}
+
+.state-carousel--minimal .state-carousel__frame {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+
+.state-carousel__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline-strong);
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease-spring),
+    background 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.state-carousel__icon-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--ink);
+  box-shadow: var(--shadow-xs);
+}
+
+.state-carousel__icon-btn--primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--inverse-ink);
+}
+
+.state-carousel__icon-btn--primary:hover {
+  opacity: 0.9;
 }
 
 .state-carousel__info {
@@ -221,6 +294,11 @@
 .state-carousel__badge--critical {
   background: rgba(187, 33, 59, 0.12);
   color: var(--accent-rose);
+}
+
+.state-carousel__badge--info {
+  background: rgba(15, 111, 232, 0.11);
+  color: var(--accent-blue);
 }
 
 .state-carousel__title {
@@ -294,18 +372,26 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-wrap: wrap;
 }
 
 .state-carousel__dot {
-  width: 22px;
-  height: 4px;
+  width: 20px;
+  height: 5px;
+  padding: 0;
+  border: 0;
   border-radius: 99px;
   background: var(--hairline-strong);
+  cursor: pointer;
   transition: background 0.25s ease, width 0.25s var(--ease-spring);
 }
 
+.state-carousel__dot:hover {
+  background: var(--muted);
+}
+
 .state-carousel__dot.is-active {
-  width: 38px;
+  width: 34px;
   background: var(--accent-blue);
 }
 
@@ -332,6 +418,10 @@
     padding: 18px;
     gap: 18px;
   }
+  .state-carousel--minimal .state-carousel__stage {
+    padding: 0;
+    gap: 0;
+  }
   .state-carousel--wide .state-carousel__info {
     flex-direction: column;
     align-items: flex-start;
@@ -342,7 +432,14 @@
   .state-carousel__frame {
     padding: 16px;
   }
+  .state-carousel--wide .state-carousel__frame,
+  .state-carousel--minimal .state-carousel__frame {
+    padding: 0;
+  }
   .state-carousel__media-box {
     max-width: 300px;
+  }
+  .state-carousel--wide .state-carousel__media-box {
+    max-width: 100%;
   }
 }

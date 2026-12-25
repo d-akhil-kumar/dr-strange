@@ -1,4 +1,20 @@
 import type { CaseStudy } from '../types'
+import {
+  carouselActiveState,
+  carouselAutoPrep,
+  carouselBulkFilter,
+  carouselDraftState,
+  carouselExceptionState,
+  carouselFullRollback,
+  carouselMixedMode,
+  carouselPrepDiagnostics,
+  carouselSelectiveRollback,
+  carouselStageActions,
+  carouselStagingBlankSlate,
+  carouselStagingOverview,
+  carouselStateActions,
+  carouselUnderTheHood,
+} from './moveInPlaceCarousels'
 
 const study: CaseStudy = {
   slug: 'move-in-place-2',
@@ -702,17 +718,11 @@ const study: CaseStudy = {
           type: 'text',
           size: 'xs',
           runs: [
-            { t: 'Try this: ', b: 1, c: '#15792e' },
+            { t: 'Walkthrough: ', b: 1, c: '#15792e' },
             { t: 'Step through how VMs evacuate and nodes re-image in place without interrupting workloads or requiring swing gear.' },
           ],
         },
-        {
-          type: 'embed',
-          src: 'https://embed.figma.com/proto/YxPzWBKZlLUnvtwA01VDRx/move-in-place-case-study?node-id=1-32&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A32&embed-host=share',
-          title: 'How in-place cluster conversion works under the hood',
-          w: 1036,
-          h: 629,
-        },
+        carouselUnderTheHood,
       ],
     },
     { type: 'divider' },
@@ -755,32 +765,20 @@ const study: CaseStudy = {
           type: 'text',
           size: 'xs',
           runs: [
-            { t: 'Try this (Stages & Pauses): ', b: 1, c: '#15792e' },
-            { t: 'Walk through how the Visual Staging Builder organizes waves and inserts Pause checkpoints.' },
+            { t: 'Walkthrough (Default Order & Navigation): ', b: 1, c: '#15792e' },
+            { t: 'See how the Visual Staging Builder starts in review mode with a default stage plan, optional reset, and quick stage-rail navigation.' },
           ],
         },
-        {
-          type: 'embed',
-          src: 'https://embed.figma.com/proto/YxPzWBKZlLUnvtwA01VDRx/move-in-place-case-study?node-id=17-47&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=17%3A47&embed-host=share',
-          title: 'Visual Staging Builder: sequential stages and pauses',
-          w: 1010,
-          h: 750,
-        },
+        carouselStagingOverview,
         {
           type: 'text',
           size: 'xs',
           runs: [
-            { t: 'Try this (Default Order & Custom Reset): ', b: 1, c: '#15792e' },
-            { t: 'Review the system-generated default stage plan or clear it to build from a blank slate.' },
+            { t: 'Walkthrough (Blank Slate & Auto-Added Stages): ', b: 1, c: '#15792e' },
+            { t: 'Clear the default order to pick hosts manually and watch the next stage appear automatically.' },
           ],
         },
-        {
-          type: 'embed',
-          src: 'https://embed.figma.com/proto/YxPzWBKZlLUnvtwA01VDRx/move-in-place-case-study?node-id=26-108&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=26%3A108&embed-host=share',
-          title: 'Visual Staging Builder: default order and review mode',
-          w: 1010,
-          h: 750,
-        },
+        carouselStagingBlankSlate,
         {
           type: 'callout',
           icon: { src: '/assets/img/f647a88284.webp', size: 56 },
@@ -805,13 +803,7 @@ const study: CaseStudy = {
             },
           ],
         },
-        {
-          type: 'embed',
-          src: 'https://embed.figma.com/proto/YxPzWBKZlLUnvtwA01VDRx/move-in-place-case-study?node-id=26-162&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=26%3A162&embed-host=share',
-          title: 'Metadata-driven bulk filter system for 1,000+ VMs',
-          w: 1010,
-          h: 750,
-        },
+        carouselBulkFilter,
         { type: 'heading', level: 4, runs: [{ t: 'Micro-Interactions: Non-Destructive Restructuring', b: 1 }] },
         {
           type: 'text',
@@ -821,13 +813,7 @@ const study: CaseStudy = {
             },
           ],
         },
-        {
-          type: 'embed',
-          src: 'https://embed.figma.com/proto/YxPzWBKZlLUnvtwA01VDRx/move-in-place-case-study?node-id=34-2134&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=34%3A2134&embed-host=share',
-          title: 'Non-destructive stage micro-interactions and restructuring',
-          w: 1010,
-          h: 750,
-        },
+        carouselStageActions,
 
         { type: 'heading', level: 3, runs: [{ t: '8.3 Preparation: Designing for Compliance & Solving the Federal Deadlock', b: 1 }] },
         {
@@ -846,13 +832,7 @@ const study: CaseStudy = {
             { runs: [{ t: 'Fully Automatic (“Give us credentials, we do the rest”): ', b: 1 }, { t: 'Fast and scalable across hundreds of VMs, but requires sharing root credentials with Move.' }] },
           ],
         },
-        {
-          type: 'embed',
-          src: 'https://embed.figma.com/proto/YxPzWBKZlLUnvtwA01VDRx/move-in-place-case-study?node-id=34-2277&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=34%3A2277&embed-host=share',
-          title: 'Fully Automatic VM preparation flow',
-          w: 1010,
-          h: 949,
-        },
+        carouselAutoPrep,
         {
           type: 'list',
           ordered: true,
@@ -883,13 +863,7 @@ const study: CaseStudy = {
             },
           ],
         },
-        {
-          type: 'embed',
-          src: 'https://embed.figma.com/proto/YxPzWBKZlLUnvtwA01VDRx/move-in-place-case-study?node-id=38-2318&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=38%3A2318&embed-host=share',
-          title: 'Mixed Mode per-VM override prototype',
-          w: 1010,
-          h: 949,
-        },
+        carouselMixedMode,
         { type: 'heading', level: 4, runs: [{ t: '“Dead-End” Prevention: Designing Actionable Failures', b: 1 }] },
         {
           type: 'text',
@@ -901,13 +875,7 @@ const study: CaseStudy = {
             { t: ' right inside the step to update credentials and re-run without losing wizard progress.' },
           ],
         },
-        {
-          type: 'embed',
-          src: 'https://embed.figma.com/proto/YxPzWBKZlLUnvtwA01VDRx/move-in-place-case-study?node-id=42-2374&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=42%3A2374&embed-host=share',
-          title: 'Inline diagnostics and Edit & Retry recovery prototype',
-          w: 1010,
-          h: 949,
-        },
+        carouselPrepDiagnostics,
 
         { type: 'heading', level: 3, runs: [{ t: '8.4 Execution: Translating Logic to Trust & One Dashboard for the Whole Lifecycle', b: 1 }] },
         {
@@ -928,13 +896,7 @@ const study: CaseStudy = {
             { runs: [{ t: 'Non-Blocking Monitoring: ', b: 1 }, { t: 'Decoupled progress tracking from the browser session so admins can manage other clusters and return to the Conversion Dashboard without interrupting the run.' }] },
           ],
         },
-        {
-          type: 'embed',
-          src: 'https://embed.figma.com/proto/YxPzWBKZlLUnvtwA01VDRx/move-in-place-case-study?node-id=42-2454&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=42%3A2454&embed-host=share',
-          title: 'State-to-action mapping and per-node progress prototype',
-          w: 1010,
-          h: 719,
-        },
+        carouselStateActions,
         {
           type: 'list',
           ordered: true,
@@ -943,13 +905,7 @@ const study: CaseStudy = {
             { runs: [{ t: 'Draft State (Asynchronous Planning): ', b: 1 }, { t: 'Configure and validate conversion plans on Friday, then execute cleanly during Saturday’s maintenance window without live-setup stress.' }] },
           ],
         },
-        {
-          type: 'embed',
-          src: 'https://embed.figma.com/proto/YxPzWBKZlLUnvtwA01VDRx/move-in-place-case-study?node-id=70-257&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=70%3A257&embed-host=share',
-          title: 'Draft state asynchronous planning prototype',
-          w: 1010,
-          h: 719,
-        },
+        carouselDraftState,
         {
           type: 'list',
           ordered: true,
@@ -958,13 +914,7 @@ const study: CaseStudy = {
             { runs: [{ t: 'Active State (The Glass Box): ', b: 1 }, { t: 'Surfaces exact backend operations (e.g., "Imaging Node B") in a non-blocking dashboard admins can leave and revisit anytime.' }] },
           ],
         },
-        {
-          type: 'embed',
-          src: 'https://embed.figma.com/proto/YxPzWBKZlLUnvtwA01VDRx/move-in-place-case-study?node-id=71-273&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=71%3A273&embed-host=share',
-          title: 'Active state Glass-Box per-node monitoring prototype',
-          w: 1010,
-          h: 719,
-        },
+        carouselActiveState,
         {
           type: 'list',
           ordered: true,
@@ -973,13 +923,7 @@ const study: CaseStudy = {
             { runs: [{ t: 'Exception State (Actionable Failure): ', b: 1 }, { t: 'Partial failures surface contextual recovery actions (such as "Edit Plan & Retry") so admins fix roadblocks mid-flight instead of scrapping a multi-hour run.' }] },
           ],
         },
-        {
-          type: 'embed',
-          src: 'https://embed.figma.com/proto/YxPzWBKZlLUnvtwA01VDRx/move-in-place-case-study?node-id=74-7878&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=74%3A7878&embed-host=share',
-          title: 'Exception state mid-flight recovery prototype',
-          w: 1010,
-          h: 719,
-        },
+        carouselExceptionState,
 
         { type: 'heading', level: 3, runs: [{ t: '8.5 Recovery: Designing an Undo Button for Data Centers', b: 1 }] },
         {
@@ -998,13 +942,7 @@ const study: CaseStudy = {
             { runs: [{ t: 'Full Cluster Rollback: ', b: 1 }, { t: 'Reverts the entire cluster cleanly to its pre-conversion ESXi state for critical failures or when a full reset is required.' }] },
           ],
         },
-        {
-          type: 'embed',
-          src: 'https://embed.figma.com/proto/YxPzWBKZlLUnvtwA01VDRx/move-in-place-case-study?node-id=74-9680&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=74%3A9680&embed-host=share',
-          title: 'Full Cluster Rollback interactive prototype',
-          w: 1010,
-          h: 719,
-        },
+        carouselFullRollback,
         {
           type: 'list',
           ordered: true,
@@ -1025,13 +963,7 @@ const study: CaseStudy = {
             { runs: [{ t: 'The Solution (Smart Defaults): ', b: 1 }, { t: 'The system automatically queues the rolled-back VM into the immediate next stage. Because the paused plan remains fully editable via "Edit Plan," admins remove cognitive tax during an incident while keeping complete control.' }] },
           ],
         },
-        {
-          type: 'embed',
-          src: 'https://embed.figma.com/proto/YxPzWBKZlLUnvtwA01VDRx/move-in-place-case-study?node-id=78-6346&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=78%3A6346&embed-host=share',
-          title: 'Smart default placement after selective VM rollback',
-          w: 1010,
-          h: 719,
-        },
+        carouselSelectiveRollback,
       ],
     },
     { type: 'divider' },

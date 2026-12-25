@@ -305,6 +305,7 @@ export function BlockView({ block }: { block: Block }) {
           eyebrow={block.eyebrow}
           title={block.title}
           layout={block.layout}
+          hideCopy={block.hideCopy}
           slides={block.slides}
         />
       )

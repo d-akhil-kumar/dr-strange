@@ -1,4 +1,5 @@
 import type { CaseStudy } from '../types'
+import { carouselMixedMode, carouselStagingOverview } from './moveInPlaceCarousels'
 
 const study: CaseStudy = {
   slug: 'move-in-place-quick-version',
@@ -362,17 +363,11 @@ const study: CaseStudy = {
           type: 'text',
           size: 'xs',
           runs: [
-            { t: 'Try this: ', b: 1, c: '#15792e' },
-            { t: 'Step through the Visual Staging Builder to toggle a Pause checkpoint between waves, then inspect Full vs. Selective Rollback below.' },
+            { t: 'Walkthrough: ', b: 1, c: '#15792e' },
+            { t: 'Step through how the Visual Staging Builder starts in review mode with a default stage order, allows one-click reset, and pairs with Full vs. Selective Rollback below.' },
           ],
         },
-        {
-          type: 'embed',
-          src: 'https://embed.figma.com/proto/YxPzWBKZlLUnvtwA01VDRx/move-in-place-case-study?node-id=17-47&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=17%3A47&embed-host=share',
-          title: 'Visual Staging Builder prototype',
-          w: 1010,
-          h: 750,
-        },
+        carouselStagingOverview,
         { type: 'image', src: '/assets/img/7b68140e87.webp', alt: 'Two-tier rollback options and post-failure smart default', w: 1010, h: 701 },
       ],
     },
@@ -421,17 +416,11 @@ const study: CaseStudy = {
           type: 'text',
           size: 'xs',
           runs: [
-            { t: 'Try this: ', b: 1, c: '#15792e' },
-            { t: 'Override individual high-security VM rows from Automatic to Manual inside the preparation table.' },
+            { t: 'Walkthrough: ', b: 1, c: '#15792e' },
+            { t: 'Step through overriding individual high-security VM rows from Automatic to Manual inside the preparation table.' },
           ],
         },
-        {
-          type: 'embed',
-          src: 'https://embed.figma.com/proto/YxPzWBKZlLUnvtwA01VDRx/move-in-place-case-study?node-id=38-2318&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=38%3A2318&embed-host=share',
-          title: 'Mixed Mode per-VM override prototype',
-          w: 1010,
-          h: 949,
-        },
+        carouselMixedMode,
       ],
     },
     { type: 'divider' },
