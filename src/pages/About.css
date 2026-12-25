@@ -560,3 +560,23 @@
     font-size: 17px;
   }
 }
+
+/* Phones: anchor the tooltip to the full bullet row so it never leaves the screen */
+@media (max-width: 767px) {
+  .about__tip {
+    position: static;
+  }
+  .about__popover {
+    left: 0;
+    right: 0;
+    width: auto;
+    transform: translateY(6px) scale(0.97);
+  }
+  .about__popover::after {
+    display: none;
+  }
+  .about__tip:hover .about__popover,
+  .about__tip:focus-visible .about__popover {
+    transform: translateY(0) scale(1);
+  }
+}

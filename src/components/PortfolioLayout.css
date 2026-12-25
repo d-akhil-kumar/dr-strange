@@ -352,3 +352,11 @@
     animation: none;
   }
 }
+
+/* Small phones: let the toggle wrap under the tabs so no tab is cut off */
+@media (max-width: 480px) {
+  .portfolio__controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
