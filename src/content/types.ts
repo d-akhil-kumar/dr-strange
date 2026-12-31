@@ -102,6 +102,8 @@ export type Block =
   | { type: 'link'; href?: string; blocks: Block[] }
   | { type: 'embed'; src: string; title: string; w: number; h: number }
   | { type: 'divider' }
+  /** comparison table; the first cell of each row is its header. Rows stack into cards on phones */
+  | { type: 'table'; caption: string; head: string[]; rows: Run[][][] }
   | { type: 'collage'; bg: string; w: number; h: number; items: CollageItem[] }
   | { type: 'tile'; src: string; size: number; icon: number; icons?: { src: string; alt?: string }[] }
   | { type: 'columns'; cols: { width: number; blocks: Block[] }[]; gap: number; variant?: 'cards' | 'meta' | 'split' }

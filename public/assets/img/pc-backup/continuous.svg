@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1010" width="1800" height="1010" role="img" aria-label="Continuous backup: Prism Central is restored from the latest copy on another cluster">
+<defs><marker id="a6d3fd0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6d3fd0"/></marker><marker id="a0f766e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker><marker id="ac62f4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c62f4b"/></marker><marker id="a15792e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15792e"/></marker></defs>
+<rect width="1800" height="1010" fill="#b5ece6"/>
+<text x="900" y="80" font-size="38" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Continuous: back to where you were</text>
+<rect x="150" y="380" width="400" height="330" rx="16" fill="#fdecef" stroke="#c62f4b" stroke-width="4"/>
+<text x="176" y="426" font-size="26" font-weight="700" fill="#c62f4b" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Cluster 1</text>
+<text x="524" y="426" font-size="24" font-weight="700" fill="#c62f4b" text-anchor="end" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Down</text>
+<rect x="700" y="380" width="400" height="330" rx="16" fill="#fff" stroke="#b9c4d3" stroke-width="3"/>
+<text x="726" y="426" font-size="26" font-weight="700" fill="#1f2937" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Cluster 2</text>
+<rect x="1250" y="380" width="400" height="330" rx="16" fill="#fff" stroke="#b9c4d3" stroke-width="3"/>
+<text x="1276" y="426" font-size="26" font-weight="700" fill="#1f2937" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Cluster 3</text>
+<rect x="200" y="500" width="300" height="100" rx="10" fill="#fff" stroke="#c62f4b" stroke-width="3" stroke-dasharray="9 7"/>
+<text x="350" y="560" font-size="27" font-weight="700" fill="#c62f4b" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Prism Central</text>
+<rect x="750" y="500" width="300" height="100" rx="10" fill="#0f766e" stroke="#0f766e" stroke-width="0"/>
+<text x="900" y="560" font-size="27" font-weight="700" fill="#fff" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Latest copy</text>
+<rect x="1300" y="500" width="300" height="100" rx="10" fill="#0f766e" stroke="#0f766e" stroke-width="0"/>
+<text x="1450" y="560" font-size="27" font-weight="700" fill="#fff" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Latest copy</text>
+<rect x="750" y="180" width="300" height="100" rx="10" fill="#6d3fd0" stroke="#6d3fd0" stroke-width="0"/>
+<text x="900" y="240" font-size="27" font-weight="700" fill="#fff" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Prism Central</text>
+<path d="M900 494V296" fill="none" stroke="#0f766e" stroke-width="6" marker-end="url(#a0f766e)"/>
+<text x="926" y="345" font-size="25" font-weight="700" fill="#0f766e" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Restore</text>
+<path d="M504 550H738" fill="none" stroke="#b9c4d3" stroke-width="4" stroke-dasharray="10 9"/>
+<text x="900" y="800" font-size="28" font-weight="600" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Up to three clusters · Synced about every 30 minutes · Latest copy only</text>
+<text x="900" y="900" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Nothing to choose during an outage except where to restore from.</text>
+</svg>

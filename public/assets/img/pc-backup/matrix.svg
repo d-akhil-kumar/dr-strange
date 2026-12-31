@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1010" width="1800" height="1010" role="img" aria-label="Two by two matrix of backup location and backup history, with two options offered">
+<defs><marker id="a6d3fd0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6d3fd0"/></marker><marker id="a0f766e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker><marker id="ac62f4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c62f4b"/></marker><marker id="a15792e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15792e"/></marker></defs>
+<rect width="1800" height="1010" fill="#e6ebf3"/>
+<text x="900" y="80" font-size="38" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Four possible backups. Two worth offering.</text>
+<text x="755" y="168" font-size="28" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">The latest state</text>
+<text x="1375" y="168" font-size="28" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">A moment in the past</text>
+<text x="60" y="340" font-size="28" font-weight="700" fill="#1f2937" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">On a cluster</text>
+<text x="60" y="378" font-size="22" font-weight="500" fill="#586678" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Close, fast, already owned</text>
+<text x="60" y="680" font-size="28" font-weight="700" fill="#1f2937" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">In a bucket</text>
+<text x="60" y="718" font-size="22" font-weight="500" fill="#586678" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Away from the clusters</text>
+<rect x="465" y="200" width="580" height="310" rx="16" fill="#0f766e" stroke="#0f766e" stroke-width="4"/>
+<text x="755" y="318" font-size="36" font-weight="700" fill="#fff" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Continuous</text>
+<text x="755" y="376" font-size="24" font-weight="500" fill="#fff" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">For when a cluster fails and you</text>
+<text x="755" y="412" font-size="24" font-weight="500" fill="#fff" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">need to carry on</text>
+<rect x="1085" y="200" width="580" height="310" rx="16" fill="#fff" stroke="#c62f4b" stroke-width="4" stroke-dasharray="12 9"/>
+<text x="1375" y="318" font-size="36" font-weight="700" fill="#c62f4b" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Left out</text>
+<text x="1375" y="376" font-size="24" font-weight="500" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">More to set up and more to choose,</text>
+<text x="1375" y="412" font-size="24" font-weight="500" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">for a need we didn’t see</text>
+<rect x="465" y="540" width="580" height="310" rx="16" fill="#fff" stroke="#b9c4d3" stroke-width="4" stroke-dasharray="12 9"/>
+<text x="755" y="658" font-size="36" font-weight="700" fill="#586678" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Already covered</text>
+<text x="755" y="716" font-size="24" font-weight="500" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">It’s simply the newest</text>
+<text x="755" y="752" font-size="24" font-weight="500" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">restore point</text>
+<rect x="1085" y="540" width="580" height="310" rx="16" fill="#0f766e" stroke="#0f766e" stroke-width="4"/>
+<text x="1375" y="658" font-size="36" font-weight="700" fill="#fff" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Point-in-time</text>
+<text x="1375" y="716" font-size="24" font-weight="500" fill="#fff" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">For ransomware, data loss,</text>
+<text x="1375" y="752" font-size="24" font-weight="500" fill="#fff" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">or losing the site</text>
+<text x="900" y="940" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Choosing the place already tells us which recovery you need.</text>
+</svg>

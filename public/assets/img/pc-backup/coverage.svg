@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1010" width="1800" height="1010" role="img" aria-label="Which failures each part of Prism Central resiliency covers">
+<defs><marker id="a6d3fd0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6d3fd0"/></marker><marker id="a0f766e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker><marker id="ac62f4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c62f4b"/></marker><marker id="a15792e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15792e"/></marker></defs>
+<rect width="1800" height="1010" fill="#e6ebf3"/>
+<text x="900" y="80" font-size="38" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">One resiliency story, told by how much you lose</text>
+<rect x="438" y="130" width="309" height="760" rx="14" fill="#f7f9fc" stroke="#f7f9fc" stroke-width="0"/>
+<text x="592.5" y="184" font-size="25" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">A node</text>
+<text x="592.5" y="220" font-size="21" font-weight="500" fill="#586678" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Hardware fails</text>
+<rect x="763" y="130" width="309" height="760" rx="14" fill="#f7f9fc" stroke="#f7f9fc" stroke-width="0"/>
+<text x="917.5" y="184" font-size="25" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">A whole cluster</text>
+<text x="917.5" y="220" font-size="21" font-weight="500" fill="#586678" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Everything on it goes down</text>
+<rect x="1088" y="130" width="309" height="760" rx="14" fill="#f7f9fc" stroke="#f7f9fc" stroke-width="0"/>
+<text x="1242.5" y="184" font-size="25" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">A whole site</text>
+<text x="1242.5" y="220" font-size="21" font-weight="500" fill="#586678" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Power or disaster</text>
+<rect x="1413" y="130" width="309" height="760" rx="14" fill="#f7f9fc" stroke="#f7f9fc" stroke-width="0"/>
+<text x="1567.5" y="184" font-size="25" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">The data itself</text>
+<text x="1567.5" y="220" font-size="21" font-weight="500" fill="#586678" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Ransomware or data loss</text>
+<text x="60" y="318" font-size="23" font-weight="700" fill="#6d3fd0" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">PART 1 · STAY UP</text>
+<text x="60" y="356" font-size="28" font-weight="700" fill="#1f2937" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Scale-out</text>
+<rect x="454" y="278" width="277" height="92" rx="12" fill="#6d3fd0" stroke="#6d3fd0" stroke-width="0"/>
+<text x="592.5" y="334" font-size="24" font-weight="700" fill="#fff" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Single cluster</text>
+<rect x="454" y="388" width="602" height="92" rx="12" fill="#efe8ff" stroke="#5b34b5" stroke-width="4" stroke-dasharray="12 9"/>
+<text x="755.0" y="444" font-size="24" font-weight="700" fill="#5b34b5" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Multi-cluster, in backend testing</text>
+<path d="M60 530H1700" stroke="#b9c4d3" stroke-width="3"/>
+<text x="60" y="618" font-size="23" font-weight="700" fill="#0f766e" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">PART 2 · COME BACK</text>
+<text x="60" y="656" font-size="28" font-weight="700" fill="#1f2937" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Backup and restore</text>
+<rect x="779" y="578" width="277" height="92" rx="12" fill="#0f766e" stroke="#0f766e" stroke-width="0"/>
+<text x="917.5" y="634" font-size="24" font-weight="700" fill="#fff" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Continuous</text>
+<rect x="779" y="688" width="927" height="92" rx="12" fill="#0f766e" stroke="#0f766e" stroke-width="0"/>
+<text x="1242.5" y="744" font-size="24" font-weight="700" fill="#fff" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Point-in-time</text>
+<text x="1242.5" y="836" font-size="23" font-weight="600" fill="#0f766e" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">The only layer that can go back to before it happened</text>
+<text x="900" y="956" font-size="28" font-weight="600" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Scale-out keeps the console running. Backup brings it back when running isn’t enough.</text>
+</svg>

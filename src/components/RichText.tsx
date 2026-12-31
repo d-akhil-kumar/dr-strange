@@ -1,5 +1,6 @@
 import { Fragment } from 'react'
 import type { Run } from '../content/types'
+import SmartLink from './SmartLink'
 
 const COLOR_VAR_MAP: Record<string, string> = {
   '#15792e': 'var(--accent-green)',
@@ -11,6 +12,9 @@ const COLOR_VAR_MAP: Record<string, string> = {
   '#ad2547': 'var(--accent-rose)',
   '#f54765': 'var(--accent-rose-bright)',
   '#1856ad': 'var(--accent-blue)',
+  '#5b34b5': 'var(--accent-purple)',
+  '#7c56d9': 'var(--accent-purple)',
+  '#0f766e': 'var(--accent-teal)',
   '#586678': 'var(--muted)',
   '#37414b': 'var(--ink-secondary)',
 }
@@ -40,9 +44,9 @@ export default function RichText({ runs }: { runs: Run[] }) {
         if (r.b) node = <strong>{node}</strong>
         if (r.a) {
           return (
-            <a key={i} href={r.a} target="_blank" rel="noreferrer" style={style}>
+            <SmartLink key={i} href={r.a} style={style}>
               {node}
-            </a>
+            </SmartLink>
           )
         }
         return style ? (

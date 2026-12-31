@@ -7,6 +7,8 @@ import moveInPlaceFull from './v2/moveInPlaceFullV2'
 import flowDeployment from './v2/flowDeploymentV2'
 import clusterFaultTolerance from './v2/clusterFaultToleranceV2'
 import accessibleMove from './v2/accessibleMoveV2'
+import pcScaleOut from './v2/pcScaleOutV2'
+import pcBackup from './v2/pcBackupV2'
 
 export const caseStudies: Record<string, CaseStudy> = {
   [moveInPlaceQuick.slug]: moveInPlaceQuick,
@@ -15,6 +17,8 @@ export const caseStudies: Record<string, CaseStudy> = {
   [flowDeployment.slug]: flowDeployment,
   [clusterFaultTolerance.slug]: clusterFaultTolerance,
   [accessibleMove.slug]: accessibleMove,
+  [pcScaleOut.slug]: pcScaleOut,
+  [pcBackup.slug]: pcBackup,
 }
 
 export const studioPages: Record<string, StudioPage> = Object.fromEntries(
@@ -107,6 +111,40 @@ export const projects: ProjectCard[] = [
       { src: '/assets/img/f85a057bc1.webp', alt: 'Multi-cluster configuration', box: [220, 146, 634, 396], radius: 6, shadow: `4px 6px 20px ${SOFT}` },
       { src: '/assets/img/02ff7ab41a.webp', alt: 'Capabilities and scale selection', box: [42, 192, 232, 483], radius: 6, shadow: `6px 8px 24px ${POP}` },
       { src: '/assets/img/8900110742.webp', alt: 'Resource consumption summary', box: [564, 336, 428, 183], radius: 6, shadow: `-4px 8px 24px ${POP}` },
+    ]),
+  },
+  {
+    slug: pcScaleOut.slug,
+    tag: 'Resiliency, Part 1 · Stay Up',
+    metric: 'From One Cluster to Three',
+    accent: '#5b34b5',
+    bg: '#dccbff',
+    pad: 20,
+    ...halfCard,
+    title: [
+      { t: 'When the Console Is the\n' },
+      { t: 'Single Point of Failure', c: '#5b34b5' },
+    ],
+    art: place(halfCard, [
+      { src: '/assets/img/pc-scale-out/card-settings.webp', alt: 'Prism Central Management settings', box: [24, 122, 330, 260], radius: 6, shadow: `4px 6px 20px ${SOFT}` },
+      { src: '/assets/img/pc-scale-out/card-flow.webp', alt: 'Guided scale-out workflow with a live topology diagram', box: [96, 212, 440, 275], radius: 6, shadow: `-4px 8px 24px ${POP}` },
+    ]),
+  },
+  {
+    slug: pcBackup.slug,
+    tag: 'Resiliency, Part 2 · Come Back',
+    metric: '2,000+ Customers Protected',
+    accent: '#0f766e',
+    bg: '#a9e4de',
+    pad: 20,
+    ...halfCard,
+    title: [
+      { t: 'When Staying Up Isn’t Enough:\n' },
+      { t: 'Giving Prism Central a Way Back', c: '#0f766e' },
+    ],
+    art: place(halfCard, [
+      { src: '/assets/img/pc-backup/card-summary.webp', alt: 'Prism Central Backups summary with both backup types configured', box: [24, 122, 560, 225], radius: 6, shadow: `4px 6px 20px ${SOFT}` },
+      { src: '/assets/img/pc-backup/card-restore.webp', alt: 'Choosing a restore point by date and time', box: [212, 226, 282, 273], radius: 6, shadow: `-4px 8px 24px ${POP}` },
     ]),
   },
   {

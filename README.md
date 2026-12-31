@@ -22,6 +22,8 @@ npm run preview   # serve the production build
 | `/move-in-place` | Earlier full version of the same case study |
 | `/flow-deployment` | Case study: From Powerful to Practical (Nutanix Flow) |
 | `/accessible-move` | Case study: Safeguarding High-Stakes Migrations |
+| `/prism-central-scale-out` | Case study (Resiliency, Part 1): Making Prism Central Enterprise-Ready |
+| `/prism-central-backup-restore` | Case study (Resiliency, Part 2): Giving Prism Central a Way Back |
 | `/illustrations`, `/data-viz`, `/branding` | Studio galleries |
 | `/artwork`, `/resume-2`, `/about-me` | Redirects from the old Figma Sites URLs |
 | anything else | 404 |

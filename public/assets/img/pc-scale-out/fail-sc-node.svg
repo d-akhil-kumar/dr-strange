@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1010" width="1800" height="1010" role="img" aria-label="Diagram: console stays available after a node failure">
+<rect width="1800" height="1010" fill="#b6f3ca"/>
+<text x="900.0" y="78" font-size="38" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Single-cluster scale-out: a node fails</text>
+<rect x="170" y="120" width="1460" height="104" rx="12" fill="#fff" stroke="#15792e" stroke-width="4" />
+<text x="210" y="183" font-size="30" font-weight="700" fill="#1f2937" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Prism Central console</text>
+<text x="900" y="183" font-size="26" font-weight="500" fill="#586678" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">One virtual IP</text>
+<text x="1590" y="183" font-size="28" font-weight="700" fill="#15792e" text-anchor="end" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Available</text>
+<rect x="170" y="320" width="460" height="520" rx="16" fill="#fff" stroke="#b9c4d3" stroke-width="3" />
+<text x="198" y="366" font-size="26" font-weight="700" fill="#1f2937" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Cluster 1</text>
+<rect x="194" y="392" width="412" height="124" rx="10" fill="#fbd9df" stroke="#c62f4b" stroke-width="3" />
+<text x="218" y="464" font-size="25" font-weight="600" fill="#c62f4b" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Node 1</text>
+<text x="218" y="494" font-size="20" font-weight="700" fill="#c62f4b" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Failed</text>
+<rect x="386" y="420" width="196" height="68" rx="8" fill="#fff" stroke="#c62f4b" stroke-width="3" stroke-dasharray="9 7"/>
+<text x="484" y="463" font-size="25" font-weight="700" fill="#c62f4b" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">PC VM 1</text>
+<rect x="194" y="536" width="412" height="124" rx="10" fill="#eaf4ff" stroke="#8cc1f2" stroke-width="3" />
+<text x="218" y="608" font-size="25" font-weight="600" fill="#1f2937" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Node 2</text>
+<rect x="386" y="564" width="196" height="68" rx="8" fill="#6d3fd1" stroke="#6d3fd1" stroke-width="3" />
+<text x="484" y="607" font-size="25" font-weight="700" fill="#fff" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">PC VM 2</text>
+<rect x="194" y="680" width="412" height="124" rx="10" fill="#eaf4ff" stroke="#8cc1f2" stroke-width="3" />
+<text x="218" y="752" font-size="25" font-weight="600" fill="#1f2937" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Node 3</text>
+<rect x="386" y="708" width="196" height="68" rx="8" fill="#6d3fd1" stroke="#6d3fd1" stroke-width="3" />
+<text x="484" y="751" font-size="25" font-weight="700" fill="#fff" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">PC VM 3</text>
+<rect x="670" y="320" width="460" height="520" rx="16" fill="#fff" stroke="#b9c4d3" stroke-width="3" />
+<text x="698" y="366" font-size="26" font-weight="700" fill="#1f2937" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Cluster 2</text>
+<rect x="694" y="392" width="412" height="124" rx="10" fill="#eaf4ff" stroke="#8cc1f2" stroke-width="3" />
+<text x="718" y="464" font-size="25" font-weight="600" fill="#1f2937" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Node 1</text>
+<rect x="694" y="536" width="412" height="124" rx="10" fill="#eaf4ff" stroke="#8cc1f2" stroke-width="3" />
+<text x="718" y="608" font-size="25" font-weight="600" fill="#1f2937" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Node 2</text>
+<rect x="694" y="680" width="412" height="124" rx="10" fill="#eaf4ff" stroke="#8cc1f2" stroke-width="3" />
+<text x="718" y="752" font-size="25" font-weight="600" fill="#1f2937" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Node 3</text>
+<rect x="1170" y="320" width="460" height="520" rx="16" fill="#fff" stroke="#b9c4d3" stroke-width="3" />
+<text x="1198" y="366" font-size="26" font-weight="700" fill="#1f2937" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Cluster 3</text>
+<rect x="1194" y="392" width="412" height="124" rx="10" fill="#eaf4ff" stroke="#8cc1f2" stroke-width="3" />
+<text x="1218" y="464" font-size="25" font-weight="600" fill="#1f2937" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Node 1</text>
+<rect x="1194" y="536" width="412" height="124" rx="10" fill="#eaf4ff" stroke="#8cc1f2" stroke-width="3" />
+<text x="1218" y="608" font-size="25" font-weight="600" fill="#1f2937" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Node 2</text>
+<rect x="1194" y="680" width="412" height="124" rx="10" fill="#eaf4ff" stroke="#8cc1f2" stroke-width="3" />
+<text x="1218" y="752" font-size="25" font-weight="600" fill="#1f2937" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Node 3</text>
+<path d="M400 226V318" stroke="#15792e" stroke-width="5" />
+<text x="900.0" y="922" font-size="30" font-weight="600" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Two VMs keep serving behind the same address.</text>
+</svg>
