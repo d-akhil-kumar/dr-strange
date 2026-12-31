@@ -140,7 +140,7 @@ export function BlockView({ block }: { block: Block }) {
       )
     case 'toggle':
       return (
-        <nav className="toggle" aria-label="Case study version">
+        <nav className="toggle" aria-label="Related case studies">
           {block.items.map(it =>
             it.active ? (
               <span key={it.label} className="toggle__item is-active" aria-current="page">
@@ -212,6 +212,35 @@ export function BlockView({ block }: { block: Block }) {
         </figure>
       )
     }
+    case 'table':
+      return (
+        <table className="data-table">
+          <caption className="data-table__caption">{block.caption}</caption>
+          <thead>
+            <tr>
+              {block.head.map((h, i) => (
+                <th key={i} scope="col">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {block.rows.map((row, i) => (
+              <tr key={i}>
+                {row.map((cell, j) =>
+                  j === 0 ? (
+                    <th key={j} scope="row"><RichText runs={cell} /></th>
+                  ) : (
+                    <td key={j}>
+                      <span className="data-table__label" aria-hidden="true">{block.head[j]}</span>
+                      <RichText runs={cell} />
+                    </td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )
     case 'divider':
       return <hr className="divider" />
     case 'collage':

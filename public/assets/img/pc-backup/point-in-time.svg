@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1010" width="1800" height="1010" role="img" aria-label="Point-in-time backup: restore to a chosen moment before something went wrong">
+<defs><marker id="a6d3fd0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6d3fd0"/></marker><marker id="a0f766e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker><marker id="ac62f4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c62f4b"/></marker><marker id="a15792e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15792e"/></marker></defs>
+<rect width="1800" height="1010" fill="#e9ccff"/>
+<text x="900" y="80" font-size="38" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Point-in-time: back to before it happened</text>
+<rect x="150" y="200" width="1500" height="470" rx="16" fill="#fff" stroke="#b9c4d3" stroke-width="3"/>
+<text x="190" y="258" font-size="28" font-weight="700" fill="#1f2937" text-anchor="start" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Object storage, away from your clusters</text>
+<path d="M220 440H1580" fill="none" stroke="#b9c4d3" stroke-width="5"/>
+<circle cx="310" cy="440" r="24" fill="#6d3fd0"/>
+<text x="310" y="508" font-size="24" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Up to 30 days ago</text>
+<circle cx="550" cy="440" r="24" fill="#6d3fd0"/>
+<circle cx="790" cy="440" r="24" fill="#6d3fd0"/>
+<circle cx="1030" cy="440" r="24" fill="#15792e"/>
+<text x="1030" y="508" font-size="24" font-weight="700" fill="#15792e" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Last good state</text>
+<circle cx="1270" cy="440" r="24" fill="#c62f4b"/>
+<text x="1270" y="508" font-size="24" font-weight="700" fill="#c62f4b" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Something goes wrong</text>
+<circle cx="1510" cy="440" r="24" fill="#c62f4b"/>
+<text x="1510" y="508" font-size="24" font-weight="700" fill="#c62f4b" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Now</text>
+<path d="M1510 402C1510 310 1030 310 1030 402" fill="none" stroke="#15792e" stroke-width="6" marker-end="url(#a15792e)"/>
+<text x="1270" y="312" font-size="25" font-weight="700" fill="#15792e" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Restore</text>
+<text x="900" y="620" font-size="24" font-weight="500" fill="#586678" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Each dot is a restore point</text>
+<text x="900" y="780" font-size="28" font-weight="600" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Scheduled restore points · Kept for up to 30 days · Survives losing the site</text>
+<text x="900" y="890" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="'Plus Jakarta Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">One extra decision, and it’s the one that matters: which moment.</text>
+</svg>

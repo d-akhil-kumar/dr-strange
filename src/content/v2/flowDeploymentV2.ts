@@ -4,7 +4,7 @@ const study: CaseStudy = {
   slug: 'flow-deployment',
   name: 'Nutanix Flow Deployment',
   accent: '#ffaa00',
-  next: 'cluster-fault-tolerance',
+  next: 'prism-central-scale-out',
   title: [
     { t: 'From ', b: 1 },
     { t: 'Powerful', b: 1, c: '#ffaa00' },
