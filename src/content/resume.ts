@@ -21,7 +21,7 @@ const resume: Block = {
           cols: [
             { width: 214, blocks: [{type: "text", runs: [{t: "abhilashkumar24@gmail.com"}], weight: 500}] },
             { width: 111, blocks: [{type: "text", runs: [{t: "+91 7837042682"}], weight: 500}] },
-            { width: 62, blocks: [{type: "text", runs: [{t: "Linkedin"}], weight: 500}] },
+            { width: 62, blocks: [{type: "text", runs: [{t: "LinkedIn"}], weight: 500}] },
             { width: 73, blocks: [{type: "text", runs: [{t: "Instagram"}], weight: 500}] },
           ],
         },
